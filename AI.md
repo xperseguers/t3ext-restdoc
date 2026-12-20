@@ -1,6 +1,6 @@
 # EXT:restdoc — AI working document
 
-> Target release: **3.0.0** (nearly complete rewrite; branch alias `dev-feature/TYPO3v13` = `3.0.x-dev`).
+> Target release: **3.0.0** (nearly complete rewrite; branch alias `dev-master` = `3.0.x-dev`).
 > Audience: AI agents and developers working on the TYPO3 v13+ rewrite of `causal/restdoc`.
 > Status: **analysis + plan, no extension code changed yet** (written 2026-12-20, branch `feature/TYPO3v13`;
 > revised the same day after inspecting the production TYPO3 6.2 site and its DB dump, see §1.3 and §10).
@@ -740,3 +740,7 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
   `Configuration/Sets/RestdocBootstrap5` (`causal/restdoc-bootstrap5`, depends on the former). Static templates are kept.
 - Gotcha: a root `sys_template` with `clear=3` wipes the set TypoScript (demo gave "No Content Object definition found at lib.restdoc.breadcrumb").
   Demo seed uses `clear=0`, the functional test resets it (the testing framework hardcodes 3). Demo site now uses `dependencies` instead of static templates.
+
+### Merge to master
+
+- `feature/TYPO3v13` fast-forwarded into `master` (was at the 2.1.0 line, tagged `2.1.0`); branch alias `dev-master` = `3.0.x-dev`, README CI badge on `master`.

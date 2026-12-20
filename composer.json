@@ -37,8 +37,7 @@
   },
   "extra": {
     "branch-alias": {
-      "dev-master": "2.1.x-dev",
-      "dev-feature/TYPO3v13": "3.0.x-dev"
+      "dev-master": "3.0.x-dev"
     },
     "typo3/cms": {
       "extension-key": "restdoc"

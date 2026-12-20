@@ -1,6 +1,6 @@
 # Sphinx Documentation Viewer Plugin (restdoc)
 
-[![CI](https://github.com/xperseguers/t3ext-restdoc/actions/workflows/ci.yml/badge.svg?branch=feature%2FTYPO3v13)](https://github.com/xperseguers/t3ext-restdoc/actions/workflows/ci.yml)
+[![CI](https://github.com/xperseguers/t3ext-restdoc/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/xperseguers/t3ext-restdoc/actions/workflows/ci.yml)
 [![Latest Stable Version](https://poser.pugx.org/causal/restdoc/v/stable)](https://extensions.typo3.org/extension/restdoc/)
 [![License](https://img.shields.io/github/license/xperseguers/t3ext-restdoc.svg?style=flat-square&label=License)](https://github.com/xperseguers/t3ext-restdoc/blob/master/LICENSE)
 [![Crowdin](https://badges.crowdin.net/typo3-extension-restdoc/localized.svg)](https://crowdin.com/project/typo3-extension-restdoc)
