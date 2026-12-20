@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3DataStructure>
+	<meta>
+		<langDisable>1</langDisable>
+	</meta>
+	<sheets>
+		<sDEF>
+			<ROOT>
+				<sheetTitle>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.sheet_general</sheetTitle>
+				<type>array</type>
+				<el>
+					<path>
+						<exclude>0</exclude>
+						<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.path</label>
+						<config>
+							<type>link</type>
+							<size>48</size>
+							<required>1</required>
+							<allowedTypes>
+								<numIndex index="0">folder</numIndex>
+							</allowedTypes>
+							<eval>trim</eval>
+						</config>
+					</path>
+					<mode>
+						<exclude>0</exclude>
+						<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.mode</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items>
+								<numIndex index="0">
+									<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.mode.BODY</label>
+									<value>BODY</value>
+								</numIndex>
+								<numIndex index="1">
+									<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.mode.TOC</label>
+									<value>TOC</value>
+								</numIndex>
+								<numIndex index="2">
+									<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.mode.MASTER_TOC</label>
+									<value>MASTER_TOC</value>
+								</numIndex>
+								<numIndex index="3">
+									<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.mode.RECENT</label>
+									<value>RECENT</value>
+								</numIndex>
+								<numIndex index="4">
+									<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.mode.BREADCRUMB</label>
+									<value>BREADCRUMB</value>
+								</numIndex>
+								<numIndex index="5">
+									<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.mode.QUICK_NAVIGATION</label>
+									<value>QUICK_NAVIGATION</value>
+								</numIndex>
+								<numIndex index="6">
+									<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.mode.REFERENCES</label>
+									<value>REFERENCES</value>
+								</numIndex>
+								<numIndex index="7">
+									<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.mode.SEARCH</label>
+									<value>SEARCH</value>
+								</numIndex>
+							</items>
+							<size>1</size>
+							<maxitems>1</maxitems>
+						</config>
+						<onChange>reload</onChange>
+					</mode>
+					<rootPage>
+						<exclude>0</exclude>
+						<label>LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:pi_flexform.rootPage</label>
+						<displayCond><![CDATA[FIELD:mode:IN:REFERENCES,SEARCH]]></displayCond>
+						<config>
+							<type>group</type>
+							<allowed>pages</allowed>
+							<minitems>1</minitems>
+							<maxitems>1</maxitems>
+							<size>1</size>
+						</config>
+					</rootPage>
+				</el>
+			</ROOT>
+		</sDEF>
+	</sheets>
+</T3DataStructure>

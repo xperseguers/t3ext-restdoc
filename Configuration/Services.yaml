@@ -6,3 +6,7 @@ services:
 
   Causal\Restdoc\:
     resource: '../Classes/*'
+
+  # Called by TypoScript (USER), must be public to benefit from dependency injection
+  Causal\Restdoc\Plugin\Pi1:
+    public: true

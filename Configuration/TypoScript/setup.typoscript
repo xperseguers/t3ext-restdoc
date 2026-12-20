@@ -1,6 +1,6 @@
+plugin.tx_restdoc_pi1 = USER
 plugin.tx_restdoc_pi1 {
-	# Needed for pibase-based plugin using namespaces
-	userFunc = Causal\Restdoc\Controller\Pi1\Pi1Controller->main
+	userFunc = Causal\Restdoc\Plugin\Pi1->main
 
 	## baseWrap supports stdWrap properties, if set will replace the default wrap
 	## around the plugin: <div class="tx-restdoc-pi1"> ... </div>
@@ -20,6 +20,9 @@ plugin.tx_restdoc_pi1 {
 }
 
 <INCLUDE_TYPOSCRIPT: source="DIR: ./modes/" extensions="typoscript">
+
+# Content element (CType restdoc_pi1) uses the very same configuration
+tt_content.restdoc_pi1 =< plugin.tx_restdoc_pi1
 
 plugin.tx_restdoc_pi1._CSS_DEFAULT_STYLE (
 	ul.tx-restdoc-references {

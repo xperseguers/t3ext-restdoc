@@ -1,0 +1,165 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of the TYPO3 CMS project.
+ *
+ * It is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License, either version 2
+ * of the License, or any later version.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with TYPO3 source code.
+ *
+ * The TYPO3 project - inspiring people to share!
+ */
+
+namespace Causal\Restdoc\Plugin;
+
+use Causal\Restdoc\Configuration\PluginSettings;
+use Causal\Restdoc\Reader\SphinxJson;
+use Causal\Restdoc\Rendering\BodyRenderer;
+use Causal\Restdoc\Resource\DocumentRoot;
+use Causal\Restdoc\Resource\DocumentRootResolver;
+use Causal\Restdoc\Resource\InvalidDocumentRootException;
+use Causal\Restdoc\Routing\ChapterNormalizer;
+use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
+use TYPO3\CMS\Core\Http\PropagateResponseException;
+use TYPO3\CMS\Core\Service\FlexFormService;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
+use TYPO3\CMS\Frontend\Controller\ErrorController;
+
+/**
+ * Plugin "Sphinx Documentation Viewer Plugin".
+ *
+ * Entry point called by TypoScript (USER), either through the content element
+ * (tt_content.restdoc_pi1) or directly from any TypoScript (e.g. page.headerData,
+ * lib.*) with the same configuration (plugin.tx_restdoc_pi1).
+ *
+ * @category    Plugin
+ * @author      Xavier Perseguers <xavier@causal.ch>
+ * @copyright   Causal Sàrl
+ * @license     http://www.gnu.org/copyleft/gpl.html
+ */
+class Pi1
+{
+    private ContentObjectRenderer $cObj;
+
+    public function __construct(
+        private readonly DocumentRootResolver $documentRootResolver,
+        private readonly ChapterNormalizer $chapterNormalizer,
+        private readonly FlexFormService $flexFormService,
+        private readonly BodyRenderer $bodyRenderer,
+    ) {}
+
+    public function setContentObjectRenderer(ContentObjectRenderer $cObj): void
+    {
+        $this->cObj = $cObj;
+    }
+
+    /**
+     * @param string $content Content, as received from TypoScript
+     * @param array<string, mixed> $conf Plugin configuration
+     * @param ServerRequestInterface $request
+     * @return string The content that is displayed on the website
+     */
+    #[AsAllowedCallable]
+    public function main(string $content, array $conf, ServerRequestInterface $request): string
+    {
+        $settings = $this->createSettings($conf);
+
+        try {
+            $documentRoot = $this->documentRootResolver->resolve($settings->path);
+        } catch (InvalidDocumentRootException $e) {
+            return htmlspecialchars($e->getMessage());
+        }
+
+        $reader = $this->createReader($request, $settings, $documentRoot);
+        $output = $this->render($settings, $reader, $request);
+
+        $baseWrap = $settings->configuration['baseWrap.'] ?? null;
+        if (is_array($baseWrap)) {
+            return $this->cObj->stdWrap($output, $baseWrap);
+        }
+        if (in_array($settings->mode, ['TITLE', 'FILENAME'], true)) {
+            return $output;
+        }
+
+        return '<div class="tx-restdoc-pi1">' . $output . '</div>';
+    }
+
+    private function render(PluginSettings $settings, SphinxJson $reader, ServerRequestInterface $request): string
+    {
+        return match ($settings->mode) {
+            'BODY' => $this->bodyRenderer->render(
+                $reader,
+                $settings,
+                $request,
+                // TODO (AI.md step 9): URL generation through the routing, links are left untouched for now
+                static fn(string $document): string => $document
+            ),
+            'TITLE' => $reader->getTitle(),
+            'FILENAME' => $reader->getJsonFilename(),
+            // TODO (AI.md steps 12-14): TOC, MASTER_TOC, BREADCRUMB, QUICK_NAVIGATION, RECENT, REFERENCES, SEARCH
+            default => '',
+        };
+    }
+
+    private function createReader(ServerRequestInterface $request, PluginSettings $settings, DocumentRoot $documentRoot): SphinxJson
+    {
+        $parameters = $request->getQueryParams()['tx_restdoc_pi1'] ?? [];
+        $requested = is_array($parameters) ? (string)($parameters['doc'] ?? '') : '';
+        $chapter = $this->chapterNormalizer->normalize($requested, $settings->defaultFile);
+        if ($chapter === null) {
+            $this->throwNotFound($request, 'Invalid document.');
+        }
+
+        $reader = GeneralUtility::makeInstance(SphinxJson::class)
+            ->setPath($documentRoot->absolutePath)
+            ->setPublicPath($documentRoot->publicPath)
+            ->setDefaultFile($settings->defaultFile)
+            ->setKeepPermanentLinks($settings->showPermanentLink)
+            ->setDocument($chapter->chapter === '' ? $settings->defaultFile . '/' : $chapter->chapter . '/');
+
+        try {
+            $reader->load();
+        } catch (\RuntimeException $e) {
+            $this->throwNotFound($request, 'The requested documentation chapter does not exist.');
+        }
+
+        return $reader;
+    }
+
+    /**
+     * @return never
+     */
+    private function throwNotFound(ServerRequestInterface $request, string $message): never
+    {
+        $response = GeneralUtility::makeInstance(ErrorController::class)->pageNotFoundAction($request, $message);
+        throw new PropagateResponseException($response, 1766241100);
+    }
+
+    /**
+     * @param array<string, mixed> $conf
+     */
+    private function createSettings(array $conf): PluginSettings
+    {
+        foreach (PluginSettings::STDWRAP_KEYS as $key) {
+            if (isset($conf[$key . '.'])) {
+                $conf[$key] = $this->cObj->stdWrap($conf[$key] ?? '', $conf[$key . '.']);
+                unset($conf[$key . '.']);
+            }
+        }
+
+        $flexForm = [];
+        $xml = $this->cObj->data['pi_flexform'] ?? '';
+        if (is_string($xml) && $xml !== '') {
+            $flexForm = $this->flexFormService->convertFlexFormContentToArray($xml);
+        }
+
+        return PluginSettings::fromArray($conf, $flexForm);
+    }
+}

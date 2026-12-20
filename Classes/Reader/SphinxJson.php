@@ -17,7 +17,6 @@ namespace Causal\Restdoc\Reader;
 
 use Causal\Restdoc\Utility\RestHelper;
 use TYPO3\CMS\Core\Core\Environment;
-use TYPO3\CMS\Core\Resource\ResourceStorage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
@@ -31,9 +30,9 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 class SphinxJson
 {
     /**
-     * @var ResourceStorage
+     * @var string|null Absolute public path (with trailing slash), defaults to the one of the TYPO3 environment
      */
-    protected $storage;
+    protected $publicPath;
 
     /**
      * @var string
@@ -71,25 +70,20 @@ class SphinxJson
     protected $data = [];
 
     /**
-     * Sets the storage.
+     * Sets the public path, used to build image paths relative to it.
      *
-     * @param ResourceStorage $storage
+     * @param string $publicPath
      * @return SphinxJson
      */
-    public function setStorage(ResourceStorage $storage): SphinxJson
+    public function setPublicPath(string $publicPath): SphinxJson
     {
-        $this->storage = $storage;
+        $this->publicPath = rtrim($publicPath, '/') . '/';
         return $this;
     }
 
-    /**
-     * Returns the storage.
-     *
-     * @return ResourceStorage
-     */
-    public function getStorage(): ResourceStorage
+    protected function getPublicPath(): string
     {
-        return $this->storage;
+        return $this->publicPath ?? rtrim(Environment::getPublicPath(), '/') . '/';
     }
 
     /**
@@ -393,7 +387,6 @@ class SphinxJson
             if ($rootDocument === null) {
                 $rootDocument = [];
                 $sphinxReader = (new self())
-                    ->setStorage($this->getStorage())
                     ->setPath($this->getPath())
                     ->setDocument($this->getDefaultFile() . '/');
                 if ($sphinxReader->load()) {
@@ -745,18 +738,8 @@ class SphinxJson
                 }
             }
             $src = RestHelper::relativeToAbsolute($root, $attributes['src']);
-            $storage = $self->getStorage();
-            if ($storage !== null) {
-                $storageConfiguration = $storage->getConfiguration();
-                $basePath = rtrim($storageConfiguration['basePath'], '/') . '/';
-                $fileIdentifier = substr($src, strlen($basePath) - 1);
-                $attributes['src'] = $storage->getUid() . ':' . $fileIdentifier;
-            } else {
-                // FAL is not used
-                trigger_error('FAL is not used, please upgrade your plugin configuration.', E_USER_DEPRECATED);
-                $pathSite = Environment::getPublicPath() . '/';
-                $attributes['src'] = substr($src, strlen($pathSite));
-            }
+            $publicPath = $self->getPublicPath();
+            $attributes['src'] = str_starts_with($src, $publicPath) ? substr($src, strlen($publicPath)) : $src;
 
             return $callbackImages($attributes);
         }, $content);

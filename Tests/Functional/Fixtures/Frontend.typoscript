@@ -1,0 +1,8 @@
+page = PAGE
+page {
+    10 = CONTENT
+    10 {
+        table = tt_content
+        select.orderBy = sorting
+    }
+}

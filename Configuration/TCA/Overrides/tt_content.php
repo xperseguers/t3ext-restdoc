@@ -1,21 +1,36 @@
 <?php
 
+declare(strict_types=1);
+
 defined('TYPO3') || die();
 
-// Register Frontend plugins
-\TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'restdoc',
-    'Pi1',
-    'LLL:EXT:restdoc/Resources/Private/Language/locallang_db.xlf:tt_content.list_type_pi1',
-);
+use TYPO3\CMS\Core\Information\Typo3Version;
+use TYPO3\CMS\Core\Schema\Struct\SelectItem;
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['restdoc_pi1'] = 'layout,pages,recursive';
+// Register the plugin as a dedicated content type (CType "restdoc_pi1")
+(static function (): void {
+    $cType = 'restdoc_pi1';
+    $flexForm = 'FILE:EXT:restdoc/Configuration/FlexForms/Pi1.xml';
+    $item = new SelectItem(
+        'select',
+        'LLL:EXT:restdoc/Resources/Private/Language/locallang.xlf:pi1_title',
+        $cType,
+        'extensions-restdoc-wizard',
+        'plugins',
+        'LLL:EXT:restdoc/Resources/Private/Language/locallang.xlf:pi1_plus_wiz_description'
+    );
 
-// Register the FlexForms
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['restdoc_pi1'] = 'pi_flexform';
-if ((new \TYPO3\CMS\Core\Information\Typo3Version())->getMajorVersion() >= 12) {
-    $flexFormFile = 'FILE:EXT:restdoc/Configuration/FlexForms/flexform_pi1_v12.xml';
-} else {
-    $flexFormFile = 'FILE:EXT:restdoc/Configuration/FlexForms/flexform_pi1.xml';
-}
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue('restdoc_pi1', $flexFormFile);
+    if ((new Typo3Version())->getMajorVersion() >= 14) {
+        ExtensionManagementUtility::addPlugin($item, $flexForm);
+    } else {
+        ExtensionManagementUtility::addPlugin($item, 'CType', 'restdoc');
+        $GLOBALS['TCA']['tt_content']['types'][$cType]['columnsOverrides']['pi_flexform']['config']['ds'] = $flexForm;
+        ExtensionManagementUtility::addToAllTCAtypes(
+            'tt_content',
+            '--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:plugin, pi_flexform',
+            $cType,
+            'after:palette:headers'
+        );
+    }
+})();
