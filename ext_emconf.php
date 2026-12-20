@@ -2,12 +2,6 @@
 
 /***************************************************************
  * Extension Manager/Repository config file for ext "restdoc".
- *
- * Auto generated 22-04-2014 22:02
- *
- * Manual updates:
- * Only the data in the array - everything else is removed by next
- * writing. "version" and "dependencies" must not be touched!
  ***************************************************************/
 
 $EM_CONF[$_EXTKEY] = [
@@ -21,8 +15,8 @@ $EM_CONF[$_EXTKEY] = [
     'version' => '2.2.0 (-dev)',
     'constraints' => [
         'depends' => [
-            'php' => '7.4.0-8.5.99',
-            'typo3' => '11.5.0-13.4.99',
+            'php' => '8.2.0-8.6.99',
+            'typo3' => '13.4.0-14.3.99',
         ],
         'conflicts' => [],
         'suggests' => [],
