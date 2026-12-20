@@ -18,6 +18,10 @@ declare(strict_types=1);
 namespace Causal\Restdoc\Plugin;
 
 use Causal\Restdoc\Configuration\PluginSettings;
+use Causal\Restdoc\Event\ModifyOutputEvent;
+use Causal\Restdoc\Event\ModifyQuickNavigationEvent;
+use Causal\Restdoc\Menu\CurrentDocument;
+use Causal\Restdoc\Menu\MenuBuilder;
 use Causal\Restdoc\Reader\SphinxJson;
 use Causal\Restdoc\Rendering\BodyRenderer;
 use Causal\Restdoc\Resource\DocumentRoot;
@@ -25,9 +29,12 @@ use Causal\Restdoc\Resource\DocumentRootResolver;
 use Causal\Restdoc\Resource\InvalidDocumentRootException;
 use Causal\Restdoc\Routing\ChapterNormalizer;
 use Causal\Restdoc\Routing\DocumentUrlBuilder;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
+use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
+use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Service\FlexFormService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
@@ -55,6 +62,11 @@ class Pi1
         private readonly FlexFormService $flexFormService,
         private readonly BodyRenderer $bodyRenderer,
         private readonly DocumentUrlBuilder $urlBuilder,
+        private readonly CurrentDocument $currentDocument,
+        private readonly MenuBuilder $menuBuilder,
+        private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly PageRenderer $pageRenderer,
+        private readonly LanguageServiceFactory $languageServiceFactory,
     ) {}
 
     public function setContentObjectRenderer(ContentObjectRenderer $cObj): void
@@ -80,7 +92,12 @@ class Pi1
         }
 
         $reader = $this->createReader($request, $settings, $documentRoot);
-        $output = $this->render($settings, $reader, $request, $documentRoot);
+        $linkBuilder = $this->urlBuilder->createLinkBuilder($request, $documentRoot, $settings->defaultFile);
+        $this->currentDocument->set($reader, $documentRoot, $settings, $request, $linkBuilder);
+        $output = $this->render($settings, $reader, $request, $documentRoot, $linkBuilder);
+        $output = $this->eventDispatcher->dispatch(
+            new ModifyOutputEvent($settings->mode, $documentRoot->absolutePath, $reader->getDocument(), $output)
+        )->getOutput();
 
         $baseWrap = $settings->configuration['baseWrap.'] ?? null;
         if (is_array($baseWrap)) {
@@ -93,20 +110,68 @@ class Pi1
         return '<div class="tx-restdoc-pi1">' . $output . '</div>';
     }
 
-    private function render(PluginSettings $settings, SphinxJson $reader, ServerRequestInterface $request, DocumentRoot $documentRoot): string
+    private function render(PluginSettings $settings, SphinxJson $reader, ServerRequestInterface $request, DocumentRoot $documentRoot, callable $linkBuilder): string
     {
         return match ($settings->mode) {
             'BODY' => $this->bodyRenderer->render(
                 $reader,
                 $settings,
                 $request,
-                $this->urlBuilder->createLinkBuilder($request, $documentRoot, $settings->defaultFile)
+                $linkBuilder
             ),
+            'TOC', 'MASTER_TOC', 'BREADCRUMB', 'RECENT' => $this->renderTypoScript($settings, $settings->mode),
+            'QUICK_NAVIGATION' => $this->renderQuickNavigation($settings, $reader, $documentRoot, $request),
             'TITLE' => $reader->getTitle(),
             'FILENAME' => $reader->getJsonFilename(),
-            // TODO (AI.md steps 12-14): TOC, MASTER_TOC, BREADCRUMB, QUICK_NAVIGATION, RECENT, REFERENCES, SEARCH
+            // TODO (AI.md steps 13-14): REFERENCES, SEARCH
             default => '',
         };
+    }
+
+    /**
+     * Modes entirely rendered by TypoScript (setup.<MODE>.renderObj), the menus being provided by MenuProvider.
+     */
+    private function renderTypoScript(PluginSettings $settings, string $mode): string
+    {
+        $config = $settings->configuration['setup.'][$mode . '.'] ?? [];
+        if (empty($config['renderObj'])) {
+            return '';
+        }
+
+        return $this->cObj->cObjGetSingle($config['renderObj'], $config['renderObj.'] ?? []);
+    }
+
+    private function renderQuickNavigation(PluginSettings $settings, SphinxJson $reader, DocumentRoot $documentRoot, ServerRequestInterface $request): string
+    {
+        $languageService = $this->languageServiceFactory->createFromSiteLanguage($request->getAttribute('language'));
+        $label = static fn(string $key, string $default): string => $languageService->sL('LLL:EXT:restdoc/Resources/Private/Language/locallang.xlf:' . $key) ?: $default;
+
+        $data = $this->menuBuilder->quickNavigation($this->currentDocument, $label('home_title', 'Home'), $label('index_title', 'Index'));
+        $event = $this->eventDispatcher->dispatch(new ModifyQuickNavigationEvent($documentRoot->absolutePath, $reader->getDocument(), $data));
+        $data = $event->getData();
+
+        if ($settings->addHeadPagination) {
+            foreach (['parent' => 'top', 'previous' => 'prev', 'next' => 'next'] as $key => $rel) {
+                if (!empty($data['has_' . $key])) {
+                    $this->pageRenderer->addHeaderData(sprintf(
+                        '<link rel="%s" title="%s" href="%s" />',
+                        $rel,
+                        htmlspecialchars((string)$data[$key . '_title']),
+                        htmlspecialchars((string)$data[$key . '_uri_absolute'])
+                    ));
+                }
+            }
+        }
+
+        $config = $settings->configuration['setup.']['QUICK_NAVIGATION.'] ?? [];
+        if (empty($config['renderObj'])) {
+            return '';
+        }
+        $cObj = GeneralUtility::makeInstance(ContentObjectRenderer::class);
+        $cObj->setRequest($request);
+        $cObj->start($data);
+
+        return $cObj->cObjGetSingle($config['renderObj'], $config['renderObj.'] ?? []);
     }
 
     private function createReader(ServerRequestInterface $request, PluginSettings $settings, DocumentRoot $documentRoot): SphinxJson

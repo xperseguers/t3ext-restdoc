@@ -58,8 +58,50 @@ lib.restdoc.footer {
     wrap2 = <div style="margin-top:2em;clear:both;font-size:70%"> | </div>
 }
 
-# TODO (AI.md steps 12-14): port the remaining integration of production, as the modes get ported
-#  - lib.restdoc.toc            mode = TOC (sidebar), see template #24
-#  - lib.menu.breadcrumb.30     mode = BREADCRUMB, see template #21
-#  - lib.restdoc.quickNavigationWithLanguage   mode = QUICK_NAVIGATION + language switcher EN/FR
-#  - search page                mode = SEARCH
+# Menus, see production templates #21 and #24
+lib.restdoc.toc < plugin.tx_restdoc_pi1
+lib.restdoc.toc.mode = TOC
+
+lib.restdoc.masterToc < plugin.tx_restdoc_pi1
+lib.restdoc.masterToc.mode = MASTER_TOC
+
+lib.restdoc.breadcrumb < plugin.tx_restdoc_pi1
+lib.restdoc.breadcrumb {
+    mode = BREADCRUMB
+    setup.BREADCRUMB.renderObj.special.userFunc.type = rootline_breadcrumb
+    setup.BREADCRUMB.renderObj.special.userFunc.showRoot = 0
+}
+
+# Previous / next / top / index, also advertised in <head> (<link rel="prev|next|top">)
+lib.restdoc.quickNavigation < plugin.tx_restdoc_pi1
+lib.restdoc.quickNavigation.mode = QUICK_NAVIGATION
+
+# Language switcher: same chapter in the sibling documentation (EN/FR are different pages, as in production).
+# The chapter is available as field "document" of the quick navigation.
+lib.restdoc.quickNavigation.setup.QUICK_NAVIGATION.renderObj {
+    100 = COA
+    100 {
+        wrap = <div class="restdoc-language"> | </div>
+        10 = TEXT
+        10 {
+            value = English
+            typolink.parameter = {$page.restdoc.lionsbase.english}
+            typolink.additionalParams.stdWrap.cObject = TEXT
+            typolink.additionalParams.stdWrap.cObject {
+                field = document
+                required = 1
+                wrap = &tx_restdoc_pi1[doc]=|
+            }
+            noTrimWrap = || |
+        }
+        20 < .10
+        20.value = Français
+        20.typolink.parameter = {$page.restdoc.lionsbase.french}
+        20.noTrimWrap =
+    }
+}
+
+# Recent changes, computed from the modification time of the JSON files
+lib.restdoc.recent < plugin.tx_restdoc_pi1
+lib.restdoc.recent.mode = RECENT
+lib.restdoc.recent.setup.RECENT.renderObj.special.limit = 5

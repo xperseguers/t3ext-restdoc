@@ -4,7 +4,7 @@ plugin.tx_restdoc_pi1.setup.TOC {
         10 = HMENU
         10 {
             special = userfunction
-            special.userFunc = Causal\Restdoc\Controller\Pi1\Pi1Controller->makeMenuArray
+            special.userFunc = Causal\Restdoc\Menu\MenuProvider->makeMenuArray
             special.userFunc.type = menu
 
             1 = TMENU

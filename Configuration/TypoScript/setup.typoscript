@@ -19,7 +19,7 @@ plugin.tx_restdoc_pi1 {
 	publishSources = {$plugin.tx_restdoc.publishSources}
 }
 
-<INCLUDE_TYPOSCRIPT: source="DIR: ./modes/" extensions="typoscript">
+@import 'EXT:restdoc/Configuration/TypoScript/modes/*.typoscript'
 
 # Content element (CType restdoc_pi1) uses the very same configuration
 tt_content.restdoc_pi1 =< plugin.tx_restdoc_pi1

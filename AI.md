@@ -638,3 +638,19 @@ Done:
 note DDEV yields `lionsbase.ddev.site`, not `lionsbase.<project>.ddev.site`): page tree 1000–1006 derived from production, CType `restdoc_pi1`
 elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a site configuration with `PageTypeSuffix` + `Restdoc` enhancers.
 `acceptance.sh` checks the URLs. Menus, search and language switcher are placeholders until steps 12–13.
+
+### Step 12 – menus
+
+- `Menu\CurrentDocument` (shared service, set by the plugin before rendering) gives the HMENU user function access to the reader, the link
+  builder and the request; it resolves the relative `prev`/`next`/`parents` links of the Sphinx JSON to chapters.
+- `Menu\MenuBuilder` builds the entries; `Menu\MenuProvider->makeMenuArray` is the HMENU adapter
+  (`special = userfunction`, types `menu`, `master_menu`, `previous`, `next`, `breadcrumb`, `rootline_breadcrumb`, `updated`).
+  Entries are completed with the fields TYPO3 ≥ 13 requires from a page record (`RecordFactory`), derived from TCA.
+- Modes `TOC`, `MASTER_TOC`, `BREADCRUMB`, `RECENT` render `setup.<MODE>.renderObj`; `QUICK_NAVIGATION` exposes its fields
+  (incl. `document`, the current chapter, to build language switchers) and adds `<link rel="top|prev|next">` to `<head>`.
+- `RECENT` ("updated") is computed from the modification time of the `.fjson` files; `tx_restdoc_toc` is no longer used.
+- Hooks replaced by PSR-14 events: `ModifyMenuEntriesEvent` (was `makeMenuArrayHook`), `ModifyQuickNavigationEvent`
+  (`quickNavigationHook`), `ModifyOutputEvent` (`renderHook`). `searchFormHook` follows with the SEARCH mode (step 13).
+- Bug found on the way: `<INCLUDE_TYPOSCRIPT: DIR>` silently loaded nothing when setup is imported from a site set or test setup,
+  so the `modes/*.typoscript` (incl. BODY image rendering) were never active; replaced by `@import`.
+- Demo: sidebar TOC + recent, breadcrumb (with rootline), quick navigation and EN/FR language switcher keeping the chapter.

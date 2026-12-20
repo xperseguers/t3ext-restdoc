@@ -2,7 +2,7 @@ plugin.tx_restdoc_pi1.setup.BREADCRUMB {
     renderObj = HMENU
     renderObj {
         special = userfunction
-        special.userFunc = Causal\Restdoc\Controller\Pi1\Pi1Controller->makeMenuArray
+        special.userFunc = Causal\Restdoc\Menu\MenuProvider->makeMenuArray
         special.userFunc.type = breadcrumb
         special.userFunc.showRoot = 1
 

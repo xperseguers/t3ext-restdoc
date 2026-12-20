@@ -1,18 +1,19 @@
-<!DOCTYPE html>
-<html lang="en" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<head>
-    <f:comment><!-- title and other header data are added by TypoScript --></f:comment>
-</head>
-<body>
-<nav class="restdoc-language">
-    <f:link.page pageUid="1003">English</f:link.page>
-    <f:link.page pageUid="1004">Français</f:link.page>
-</nav>
-<main>
-    <f:cObject typoscriptObjectPath="lib.content" />
-</main>
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<header>
+    <f:cObject typoscriptObjectPath="lib.restdoc.quickNavigation" />
+    <f:cObject typoscriptObjectPath="lib.restdoc.breadcrumb" />
+</header>
+<div style="display: flex; gap: 2em">
+    <aside style="flex: 0 0 18em">
+        <f:cObject typoscriptObjectPath="lib.restdoc.toc" />
+        <h2>Recent</h2>
+        <f:cObject typoscriptObjectPath="lib.restdoc.recent" />
+    </aside>
+    <main style="flex: 1">
+        <f:cObject typoscriptObjectPath="lib.content" />
+    </main>
+</div>
 <footer>
     <f:cObject typoscriptObjectPath="lib.restdoc.footer" />
 </footer>
-</body>
 </html>

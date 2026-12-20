@@ -1,0 +1,23 @@
+page.20 = COA
+page.20 {
+    10 < plugin.tx_restdoc_pi1
+    10.path = fileadmin/_rest/lionsbase/en/
+    10.mode = TOC
+    10.baseWrap.wrap = <div id="toc">|</div>
+
+    20 < .10
+    20.mode = MASTER_TOC
+    20.baseWrap.wrap = <div id="master">|</div>
+
+    30 < .10
+    30.mode = BREADCRUMB
+    30.baseWrap.wrap = <div id="breadcrumb">|</div>
+
+    40 < .10
+    40.mode = QUICK_NAVIGATION
+    40.baseWrap.wrap = <div id="quick">|</div>
+
+    50 < .10
+    50.mode = RECENT
+    50.baseWrap.wrap = <div id="recent">|</div>
+}

@@ -17,4 +17,7 @@ check 200 $D/english/General/Introduction/Architecture.html 'Architecture of Lio
 check 404 $D/english/Nope/Missing.html
 check 200 $D/francais.html 'Documentation LionsBase'
 check 200 $D/francais/General/Index.html '<title>Général'
+check 200 $D/francais/General/Introduction/Architecture.html 'english/General/Introduction/Architecture.html">English'
+check 200 $D/english/General/Introduction/Architecture.html 'rel="next"'
+check 200 $D/english/General/Introduction/Architecture.html 'class="current"'
 exit $fail
