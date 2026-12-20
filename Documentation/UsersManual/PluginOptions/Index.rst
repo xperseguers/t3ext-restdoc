@@ -1,4 +1,4 @@
-﻿.. ==================================================
+.. ==================================================
 .. FOR YOUR INFORMATION
 .. --------------------------------------------------
 .. -*- coding: utf-8 -*- with BOM.
@@ -21,10 +21,11 @@ links, typically after the content of the file, in a footer.
 
 .. tip::
 
-   Screenshot above shows a non-FAL documentation root. However, both syntaxes
-   are supported, mainly to ensure backward compatibility:
+   Screenshot above shows a non-FAL documentation root. The following syntaxes
+   are supported:
 
    - ``fileadmin/path/to/documentation/``
+   - ``t3://folder?storage=1&identifier=...``
    - ``file:1:/path/to/documentation/``
 
 
@@ -33,14 +34,8 @@ Search Form
 
 A search form may be generated with option (SEARCH).
 
-.. caution::
+.. note::
 
-   You must load the jQuery JavaScript framework yourself as the search form
-   automatically includes a few JavaScript libraries that depend on jQuery.
-
-.. important::
-
-   The search results may show a context where the search term has been found
-   within a chapter. Make sure to allow sources to be published
-   (TS ``plugin.tx_restdoc_pi1.publishSources``) if you want to take advantage
-   of this feature.
+   The search runs in the browser, on the file ``searchindex.json`` built by Sphinx. No jQuery
+   is needed. Search results link to the chapters (on the page given by ``rootPage``, if the
+   search form is on another page) and the terms are highlighted in the chapter.

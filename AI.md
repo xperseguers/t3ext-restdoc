@@ -696,3 +696,12 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
   of the JSON file and router-generated absolute URLs; config `path`, `pageId`, `defaultFile`, `excludeChapters`. `Reader\ChapterLister` is shared with `RECENT`.
 - `tx_restdoc_toc` is gone (`ext_tables.sql` removed, nothing reads or fills it). The table of existing installs can be dropped with the
   Database Analyzer ("Remove unused tables"). `typo3/cms-extbase` removed from `require` (unused).
+
+### Documentation pass (P3, partial)
+
+- `Documentation/Development`: new architecture (request flow, services, menus from TypoScript, JavaScript), PSR-14 events (replacing the Hooks
+  pages) and testing/demo site. `Documentation/Configuration`: new Routing page (core `Plugin` enhancer + `PageType`, no custom enhancer), updated
+  plugin/setup properties (constants, `highlightSearchTerms`, quick navigation fields, language switcher), `REST_METADATA`, XML sitemap, bootstrap package.
+  Administrator/Users manuals corrected (no table, no jQuery, routing).
+- `RestdocPluginEnhancer` and `ext_localconf.php` removed (nothing left to register).
+- Still to do: Introduction/ToDo/KnownProblems/ChangeLog review, screenshots, migration chapter "from ≤ v11" (incl. RealURL and the upgrade wizard of step 16).

@@ -1,4 +1,4 @@
-﻿.. ==================================================
+.. ==================================================
 .. FOR YOUR INFORMATION
 .. --------------------------------------------------
 .. -*- coding: utf-8 -*- with BOM.
@@ -48,7 +48,9 @@ path
 
 :typoscript:`REST_METADATA.path =` :ref:`t3tsref:data-type-string`
 
-Path to the root directory of the documentation.
+Path to the root directory of the documentation (same notations as
+:ref:`ts-plugin-tx-restdoc-pi1-path`). Nothing is output if the directory is missing or outside of
+the public path.
 
 
 (stdWrap properties)

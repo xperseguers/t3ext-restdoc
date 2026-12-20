@@ -24,8 +24,8 @@ Sphinx Documentation Viewer Plugin.
 
 .. code-block:: typoscript
 
-   # Configure the path for the documentation (here: fileadmin/documentation/en/)
-   plugin.tx_restdoc.path = t3://folder?storage=1&identifier=%2Fdocumentation%2Fen%2F
+   # Configure the path for the documentation 
+   plugin.tx_restdoc.path = fileadmin/documentation/en/
 
 **Setup**
 
@@ -43,6 +43,6 @@ Sphinx Documentation Viewer Plugin.
    # one, containing the full rootline and documentation's breadcrumb menu
    page.10.dataProcessing.30 {
      special = userfunction
-     special.userFunc = Causal\Restdoc\Controller\Pi1\Pi1Controller->makeMenuArray
+     special.userFunc = Causal\Restdoc\Menu\MenuProvider->makeMenuArray
      special.userFunc.type = rootline_breadcrumb
    }

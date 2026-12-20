@@ -1,10 +1,13 @@
-﻿.. ==================================================
+.. ==================================================
 .. FOR YOUR INFORMATION
 .. --------------------------------------------------
 .. -*- coding: utf-8 -*- with BOM.
 
 .. include:: ../../Includes.txt
 
+
+
+.. _admin-manual-typoscript:
 
 TypoScript configuration
 ------------------------
@@ -92,4 +95,4 @@ meta-information from your documentation. Example:
        noTrimWrap = |Copyright &copy; ||
    }
 
-Please read next chapter for a list of available fields.
+Please read the :ref:`configuration chapter <ts-rest-metadata>` for a list of available fields.

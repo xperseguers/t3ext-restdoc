@@ -1,4 +1,4 @@
-﻿.. ==================================================
+.. ==================================================
 .. FOR YOUR INFORMATION
 .. --------------------------------------------------
 .. -*- coding: utf-8 -*- with BOM.
@@ -35,6 +35,7 @@ Properties
    advertiseSphinx_                                      :ref:`t3tsref:data-type-boolean`                                      yes                     1
    addHeadPagination_                                    :ref:`t3tsref:data-type-boolean`                                      yes                     1
    publishSources_                                       :ref:`t3tsref:data-type-boolean`                                      yes                     1
+   highlightSearchTerms_                                 :ref:`t3tsref:data-type-boolean`                                      yes                     1
    baseWrap_                                             :ref:`t3tsref:stdwrap`                                                yes                     *empty*
    ===================================================== ===================================================================== ======================= ==================
 
@@ -49,6 +50,16 @@ Property details
       :depth: 1
 
 
+Constants
+^^^^^^^^^
+
+The static template "Sphinx Documentation Viewer: Base" reads its settings from the constants
+``plugin.tx_restdoc.<property>`` (``path``, ``defaultFile``, ``showPermanentLink``,
+``documentStructureMaxDocuments``, ``advertiseSphinx``, ``addHeadPagination``, ``publishSources``,
+``highlightSearchTerms``). Overriding the constant ``path`` in an extension template of a page is the
+easiest way to show another documentation.
+
+
 .. _ts-plugin-tx-restdoc-pi1-path:
 
 path
@@ -56,7 +67,15 @@ path
 
 :typoscript:`plugin.tx_restdoc_pi1.path =` :ref:`t3tsref:data-type-string`
 
-Path to the root directory of the documentation.
+Path to the root directory of the documentation, i.e. the directory containing the
+:file:`index.fjson` built by Sphinx (``sphinx-build -b json``). The directory must be within the
+public path. Supported notations:
+
+- ``fileadmin/path/to/documentation/`` (relative to the public path, recommended)
+- ``t3://folder?storage=1&identifier=%2Fpath%2Fto%2Fdocumentation%2F``
+- ``file:1:/path/to/documentation/`` (legacy), for storages using the local driver only
+
+The content element offers the same setting as a FlexForm field, which has priority over TypoScript.
 
 
 .. _ts-plugin-tx-restdoc-pi1-defaultFile:
@@ -66,7 +85,8 @@ defaultFile
 
 :typoscript:`plugin.tx_restdoc_pi1.defaultFile =` :ref:`t3tsref:data-type-string`
 
-Default file (main file).
+Default file (main file), without extension. Sphinx names the root document ``index`` (lowercase)
+but the index of a directory ``Index`` (the case matters).
 
 
 .. _ts-plugin-tx-restdoc-pi1-mode:
@@ -76,9 +96,9 @@ mode
 
 :typoscript:`plugin.tx_restdoc_pi1.mode =` :ref:`t3tsref:data-type-string`
 
-Either ``BODY``, ``TOC``, ``RECENT``, ``TITLE``, ``QUICK_NAVIGATION``,
+Either ``BODY``, ``TOC``, ``MASTER_TOC``, ``RECENT``, ``TITLE``, ``QUICK_NAVIGATION``,
 ``BREADCRUMB``, ``REFERENCES``, ``FILENAME`` or ``SEARCH`` to setup the plugin
-from TypoScript.
+from TypoScript (see :ref:`admin-manual-typoscript`).
 
 
 .. _ts-plugin-tx-restdoc-pi1-rootPage:
@@ -88,8 +108,9 @@ rootPage
 
 :typoscript:`plugin.tx_restdoc_pi1.rootPage =` :ref:`t3tsref:data-type-integer`
 
-UID of the page showing the documentation. This setting is used when mode_ =
-``SEARCH`` to link back to the documentation from search results.
+UID of the page showing the documentation. This setting is used when mode_ is
+``SEARCH`` or ``REFERENCES`` to link back to the documentation from the search results or references,
+typically when the search form is on a dedicated page.
 
 
 .. _ts-plugin-tx-restdoc-pi1-showPermanentLink:
@@ -142,9 +163,20 @@ publishSources
 
 :typoscript:`plugin.tx_restdoc_pi1.publishSources =` :ref:`t3tsref:data-type-boolean`
 
-If active, the sources of your documentation (content of directory ``_sources/``
-will be published. Please note that this flag should be set if you want to show
-a context of where a search term was found.
+If active, the sources of your documentation (content of directory ``_sources/``)
+will be published as plain text and a link to the source of the current chapter is available in
+the quick navigation (field ``source_uri``).
+
+
+.. _ts-plugin-tx-restdoc-pi1-highlightSearchTerms:
+
+highlightSearchTerms
+""""""""""""""""""""
+
+:typoscript:`plugin.tx_restdoc_pi1.highlightSearchTerms =` :ref:`t3tsref:data-type-boolean`
+
+Whether the terms searched for are highlighted when a chapter is opened from the search results
+(loads a small deferred script, see :ref:`development-architecture`).
 
 
 .. _ts-plugin-tx-restdoc-pi1-baseWrap:
