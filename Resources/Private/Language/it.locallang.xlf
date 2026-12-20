@@ -63,6 +63,26 @@
         <source>Index</source>
         <target state="final">Indice</target>
       </trans-unit>
+      <trans-unit id="search_searching">
+        <source>Searching…</source>
+        <target state="needs-translation">Searching…</target>
+      </trans-unit>
+      <trans-unit id="search_results">
+        <source>Found %d page(s) matching the search query.</source>
+        <target state="needs-translation">Found %d page(s) matching the search query.</target>
+      </trans-unit>
+      <trans-unit id="search_no_results">
+        <source>Your search did not match any documents. Please make sure that all words are spelled correctly.</source>
+        <target state="needs-translation">Your search did not match any documents. Please make sure that all words are spelled correctly.</target>
+      </trans-unit>
+      <trans-unit id="search_error">
+        <source>The search index could not be loaded.</source>
+        <target state="needs-translation">The search index could not be loaded.</target>
+      </trans-unit>
+      <trans-unit id="source_title">
+        <source>Show source</source>
+        <target state="needs-translation">Show source</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
