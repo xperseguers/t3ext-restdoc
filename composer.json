@@ -40,7 +40,11 @@
       "dev-master": "3.0.x-dev"
     },
     "typo3/cms": {
-      "extension-key": "restdoc"
+      "extension-key": "restdoc",
+      "version": "3.0.0",
+      "Package": {
+        "providesPackages": {}
+      }
     }
   },
   "require-dev": {
