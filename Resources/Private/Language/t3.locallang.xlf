@@ -63,6 +63,26 @@
         <source>Index</source>
         <target>crwdns228443:0crwdne228443:0</target>
       </trans-unit>
+      <trans-unit id="search_searching">
+        <source>Searching…</source>
+        <target>crwdns423535:0crwdne423535:0</target>
+      </trans-unit>
+      <trans-unit id="search_results">
+        <source>Found %d page(s) matching the search query.</source>
+        <target>crwdns423537:0%dcrwdne423537:0</target>
+      </trans-unit>
+      <trans-unit id="search_no_results">
+        <source>Your search did not match any documents. Please make sure that all words are spelled correctly.</source>
+        <target>crwdns423539:0crwdne423539:0</target>
+      </trans-unit>
+      <trans-unit id="search_error">
+        <source>The search index could not be loaded.</source>
+        <target>crwdns423541:0crwdne423541:0</target>
+      </trans-unit>
+      <trans-unit id="source_title">
+        <source>Show source</source>
+        <target>crwdns423543:0crwdne423543:0</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
