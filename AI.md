@@ -687,3 +687,12 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
 - `Rendering\ReferencesRenderer` (mode REFERENCES, links target `rootPage`). `SphinxJson::getReferences()` rewritten for the `objects.inv` v2 format:
   only `std:label`, `$` and `-` shorthands, `.html` locations, no more PHP warnings; root-document labels are keyed by the empty chapter.
 - Tested with the real production inventories (295 chapters) and genindex (240 entries) of en/fr on the demo site.
+
+### Step 15 – REST_METADATA, sitemap, `tx_restdoc_toc`
+
+- `REST_METADATA` is an `AbstractContentObject` registered with the DI tag `frontend.contentobject` (`identifier: REST_METADATA`), `path` goes through
+  `DocumentRootResolver` (jail, FAL notations); missing/unsafe paths give an empty string. The 2 formerly incomplete tests are real tests now.
+- Sitemap: `Sitemap\RestdocXmlSitemapDataProvider` (provider of EXT:seo, optional: `suggest` + `require-dev`) lists the chapters with `lastmod` = mtime
+  of the JSON file and router-generated absolute URLs; config `path`, `pageId`, `defaultFile`, `excludeChapters`. `Reader\ChapterLister` is shared with `RECENT`.
+- `tx_restdoc_toc` is gone (`ext_tables.sql` removed, nothing reads or fills it). The table of existing installs can be dropped with the
+  Database Analyzer ("Remove unused tables"). `typo3/cms-extbase` removed from `require` (unused).

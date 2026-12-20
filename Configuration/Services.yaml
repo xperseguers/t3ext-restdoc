@@ -14,3 +14,19 @@ services:
   # Called by HMENU (special = userfunction)
   Causal\Restdoc\Menu\MenuProvider:
     public: true
+
+  # Content object REST_METADATA
+  Causal\Restdoc\ContentObject\RestMetadataContentObject:
+    public: true
+    shared: false
+    tags:
+      - name: frontend.contentobject
+        identifier: 'REST_METADATA'
+
+  # Used by the (optional) provider of the XML sitemap of EXT:seo, instantiated with GeneralUtility::makeInstance()
+  Causal\Restdoc\Resource\DocumentRootResolver:
+    public: true
+  Causal\Restdoc\Routing\DocumentUrlBuilder:
+    public: true
+  Causal\Restdoc\Reader\ChapterLister:
+    public: true

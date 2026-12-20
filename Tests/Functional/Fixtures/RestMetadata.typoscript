@@ -1,0 +1,29 @@
+page.30 = COA
+page.30 {
+    10 = REST_METADATA
+    10 {
+        path = fileadmin/_rest/lionsbase/en/
+        field = project
+        wrap = <p id="project">|</p>
+    }
+    20 = REST_METADATA
+    20 {
+        # Dynamic path, with stdWrap
+        path = en
+        path.wrap = fileadmin/_rest/lionsbase/|/
+        field = copyright
+        wrap = <p id="copyright">|</p>
+    }
+    30 = REST_METADATA
+    30 {
+        path = fileadmin/_rest/nope/
+        field = project
+        wrap = <p id="missing">|</p>
+    }
+    40 = REST_METADATA
+    40 {
+        path = ../../etc/
+        field = project
+        wrap = <p id="outside">|</p>
+    }
+}

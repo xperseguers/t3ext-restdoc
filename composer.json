@@ -27,7 +27,6 @@
     "ext-json": "*",
     "ext-zlib": "*",
     "typo3/cms-core": "^13 || ^14",
-    "typo3/cms-extbase": "^13 || ^14",
     "typo3/cms-frontend": "^13 || ^14"
   },
   "autoload": {
@@ -48,6 +47,7 @@
     "friendsofphp/php-cs-fixer": "~3.95.10",
     "phpstan/phpstan": "2.4.0",
     "phpunit/phpunit": "^10.5 || ^11.2.5 || ^12.5",
+    "typo3/cms-seo": "^13 || ^14",
     "typo3/testing-framework": "^8.3 || ^9.2"
   },
   "autoload-dev": {
@@ -78,5 +78,8 @@
       "typo3/class-alias-loader": true
     },
     "sort-packages": true
+  },
+  "suggest": {
+    "typo3/cms-seo": "To add the chapters of a documentation to the XML sitemap (see Causal\\Restdoc\\Sitemap\\RestdocXmlSitemapDataProvider)"
   }
 }

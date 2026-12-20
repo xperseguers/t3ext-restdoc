@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the TYPO3 CMS project.
  *
@@ -16,30 +18,60 @@
 namespace Causal\Restdoc\Tests\Functional\ContentObject;
 
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Core\Configuration\SiteWriter;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
  * Testcase for the REST_METADATA content object.
- *
- * The content object is still registered through the removed `cObjTypeAndClass` hook, it will be
- * ported to a DI-tagged `frontend.contentobject` service (see AI.md, step 15). Until then the
- * scenarios below are kept, but marked as incomplete.
  */
 class RestMetadataContentObjectTest extends FunctionalTestCase
 {
     protected array $testExtensionsToLoad = ['causal/restdoc'];
 
+    protected array $pathsToProvideInTestInstance = [
+        'typo3conf/ext/restdoc/Tests/Fixtures/lionsbase' => 'fileadmin/_rest/lionsbase',
+    ];
+
+    private string $body = '';
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/pages_and_content.csv');
+        GeneralUtility::makeInstance(SiteWriter::class)->write('restdoc', [
+            'rootPageId' => 1,
+            'base' => 'http://localhost/',
+            'languages' => [
+                ['languageId' => 0, 'title' => 'English', 'locale' => 'en_US.UTF-8', 'base' => '/', 'navigationTitle' => 'English', 'flag' => 'us'],
+            ],
+        ]);
+        $this->setUpFrontendRootPage(1, [
+            'setup' => [
+                'EXT:restdoc/Tests/Functional/Fixtures/Frontend.typoscript',
+                'EXT:restdoc/Tests/Functional/Fixtures/RestMetadata.typoscript',
+            ],
+        ]);
+        $this->body = (string)$this->executeFrontendSubRequest(new InternalRequest('http://localhost/'))->getBody();
+    }
+
     #[Test]
     public function canExtractProject(): void
     {
-        // Expected: REST_METADATA with `path` = fixture and `cObject = TEXT` / `field = project` returns "Test Project"
-        self::markTestIncomplete('REST_METADATA is not yet ported to TYPO3 v13 (AI.md, step 15).');
+        self::assertStringContainsString('<p id="project">LionsBase</p>', $this->body);
     }
 
     #[Test]
     public function canProcessCopyrightWithDynamicPath(): void
     {
-        // Expected: `path` with stdWrap (`wrap = |/subdirectory`) and `field = copyright` returns "© 2013, Xavier Perseguers"
-        self::markTestIncomplete('REST_METADATA is not yet ported to TYPO3 v13 (AI.md, step 15).');
+        self::assertStringContainsString('<p id="copyright">2015-2026, Causal Sàrl</p>', $this->body);
+    }
+
+    #[Test]
+    public function missingOrUnsafeDocumentsGiveNothing(): void
+    {
+        self::assertStringNotContainsString('id="missing"', $this->body);
+        self::assertStringNotContainsString('id="outside"', $this->body);
     }
 }

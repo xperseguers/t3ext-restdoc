@@ -1,0 +1,8 @@
+plugin.tx_seo.config.xmlSitemap.sitemaps.restdoc {
+    provider = Causal\Restdoc\Sitemap\RestdocXmlSitemapDataProvider
+    config {
+        path = fileadmin/_rest/lionsbase/en/
+        pageId = 2
+        excludeChapters = General/Index
+    }
+}

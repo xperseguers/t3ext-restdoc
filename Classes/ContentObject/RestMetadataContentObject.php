@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the TYPO3 CMS project.
  *
@@ -15,66 +17,52 @@
 
 namespace Causal\Restdoc\ContentObject;
 
+use Causal\Restdoc\Resource\DocumentRootResolver;
+use Causal\Restdoc\Resource\InvalidDocumentRootException;
 use Causal\Restdoc\Utility\RestHelper;
-use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Frontend\ContentObject\AbstractContentObject;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 
 /**
- * Implementation of the REST_METADATA content object.
+ * Content object REST_METADATA: gives access to the metadata of a Sphinx project (file "globalcontext.json", e.g. "project",
+ * "copyright", "release", "sphinx_version", ...) as fields of the stdWrap.
  *
- * @category    Content Objects
- * @author      Xavier Perseguers <xavier@causal.ch>
- * @copyright   Causal Sàrl
- * @license     http://www.gnu.org/copyleft/gpl.html
+ *   lib.footer = REST_METADATA
+ *   lib.footer {
+ *       path = fileadmin/_rest/lionsbase/en/
+ *       field = copyright
+ *   }
  */
-class RestMetadataContentObject
+class RestMetadataContentObject extends AbstractContentObject
 {
-    /**
-     * @var ContentObjectRenderer
-     */
-    protected $cObj;
+    public function __construct(private readonly DocumentRootResolver $documentRootResolver) {}
 
     /**
-     * Rendering the cObject, REST_METADATA.
-     *
-     * @param string $name name of the cObject ('REST_METADATA')
-     * @param array $conf array of TypoScript properties
-     * @param string $TSkey TS key set to this cObject
-     * @param ContentObjectRenderer $pObj
-     * @return string
+     * @param array<string, mixed> $conf
      */
-    public function cObjGetSingleExt(string $name, array $conf, string $TSkey, ContentObjectRenderer $pObj): string
+    public function render($conf = []): string
     {
-        $this->cObj = $pObj;
-        $this->applyStdWrap($conf, 'path');
-
-        // TODO: Add support for FAL
-
-        $output = '';
-        $pathSite = Environment::getPublicPath() . '/';
-        $data = RestHelper::getMetadata($pathSite . $conf['path']);
-        if ($data) {
-            /** @var ContentObjectRenderer $contentObj */
-            $contentObj = GeneralUtility::makeInstance(ContentObjectRenderer::class);
-            $contentObj->start($data);
-            $output = $contentObj->stdWrap('', $conf);
+        if (isset($conf['path.'])) {
+            $conf['path'] = $this->cObj->stdWrap($conf['path'] ?? '', $conf['path.']);
+            unset($conf['path.']);
         }
 
-        return $output;
-    }
-
-    /**
-     * Applies stdWrap to a given key in a configuration array.
-     *
-     * @param array &$conf
-     * @param string $baseKey
-     */
-    protected function applyStdWrap(array &$conf, string $baseKey): void
-    {
-        if (isset($conf[$baseKey . '.'])) {
-            $conf[$baseKey] = $this->cObj->stdWrap($conf[$baseKey], $conf[$baseKey . '.']);
-            unset($conf[$baseKey . '.']);
+        try {
+            $documentRoot = $this->documentRootResolver->resolve((string)($conf['path'] ?? ''));
+        } catch (InvalidDocumentRootException) {
+            return '';
         }
+
+        $data = RestHelper::getMetadata($documentRoot->absolutePath);
+        if ($data === []) {
+            return '';
+        }
+
+        $contentObject = GeneralUtility::makeInstance(ContentObjectRenderer::class);
+        $contentObject->setRequest($this->request);
+        $contentObject->start($data);
+
+        return $contentObject->stdWrap('', $conf);
     }
 }

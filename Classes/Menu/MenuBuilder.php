@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace Causal\Restdoc\Menu;
 
+use Causal\Restdoc\Reader\ChapterLister;
 use Causal\Restdoc\Utility\RestHelper;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Routing\RouterInterface;
@@ -27,6 +28,8 @@ use TYPO3\CMS\Core\Site\Entity\Site;
  */
 class MenuBuilder
 {
+    public function __construct(private readonly ChapterLister $chapterLister) {}
+
     /**
      * Table of contents of the current chapter.
      *
@@ -166,31 +169,7 @@ class MenuBuilder
     public function updated(CurrentDocument $current, int $limit, int $maxAge, array $excludeChapters = []): array
     {
         $root = $current->documentRoot->absolutePath;
-        $threshold = $maxAge > 0 ? time() - $maxAge : 0;
-        $exclude = array_map(static fn(string $c): string => trim($c, '/'), $excludeChapters);
-        // Never advertise technical pages
-        $exclude = array_merge($exclude, ['genindex', 'search', 'searchindex', 'globalcontext']);
-
-        $files = [];
-        $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::LEAVES_ONLY
-        );
-        /** @var \SplFileInfo $file */
-        foreach ($iterator as $file) {
-            if ($file->getExtension() !== 'fjson') {
-                continue;
-            }
-            $chapter = substr($file->getPathname(), strlen($root), -strlen('.fjson'));
-            if (in_array($chapter, $exclude, true) || str_starts_with($chapter, '_')) {
-                continue;
-            }
-            $mtime = (int)$file->getMTime();
-            if ($mtime > $threshold) {
-                $files[$chapter] = $mtime;
-            }
-        }
-        arsort($files);
+        $files = $this->chapterLister->list($current->documentRoot, $excludeChapters, $maxAge > 0 ? time() - $maxAge : 0);
 
         $data = [];
         foreach (array_slice($files, 0, max(0, $limit), true) as $chapter => $mtime) {
