@@ -1,4 +1,5 @@
 <?php
+
 defined('TYPO3') || die();
 
 // Initialize static extension templates

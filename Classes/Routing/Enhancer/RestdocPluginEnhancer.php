@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -29,7 +30,6 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  */
 class RestdocPluginEnhancer extends PluginEnhancer
 {
-
     /** @noinspection MagicMethodsValidityInspection */
     public function __construct(array $configuration)
     {

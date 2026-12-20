@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the TYPO3 CMS project.
  *
@@ -33,7 +34,6 @@ use TYPO3\CMS\Core\Utility\MathUtility;
  */
 class TableOfContents
 {
-
     /**
      * Maximum number of timestamps to save
      */
@@ -265,11 +265,11 @@ class TableOfContents
         $entries = isset($entries['li'][0]) ? $entries['li'] : [$entries['li']];
         foreach ($entries as $entry) {
             $document = $entry['a']['@attributes']['data-document'];
-            if (strpos($document, '#') !== false) {
+            if (str_contains($document, '#')) {
                 $document = substr($document, 0, strpos($document, '#'));
             }
             $href = $entry['a']['@attributes']['href'];
-            if (strpos($href, '#') !== false) {
+            if (str_contains($href, '#')) {
                 $href = substr($href, 0, strpos($href, '#'));
             }
             $menu[$document] = $href;

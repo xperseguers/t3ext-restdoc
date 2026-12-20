@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 
 /*
  * This file is part of the TYPO3 CMS project.
@@ -19,6 +20,6 @@ use TYPO3\CMS\Core\Imaging\IconProvider\BitmapIconProvider;
 return [
     'extensions-restdoc-wizard' => [
         'provider' => BitmapIconProvider::class,
-        'source' => 'EXT:restdoc/Resources/Public/Icons/pi1_ce_wizard.png'
+        'source' => 'EXT:restdoc/Resources/Public/Icons/pi1_ce_wizard.png',
     ],
 ];

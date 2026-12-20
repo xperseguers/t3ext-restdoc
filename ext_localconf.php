@@ -11,10 +11,6 @@ defined('TYPO3') || die();
         []
     );
 
-    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig(
-        '@import \'EXT:restdoc/Configuration/TsConfig/Page/Mod/Wizards/NewContentElement.tsconfig\''
-    );
-
     // Register new TypoScript content object
     $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['tslib/class.tslib_content.php']['cObjTypeAndClass'][] = [
         0 => 'REST_METADATA',

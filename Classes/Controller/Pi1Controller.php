@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /*
@@ -19,7 +20,6 @@ namespace Causal\Restdoc\Controller;
 use Causal\Restdoc\Reader\SphinxJson;
 use Causal\Restdoc\Utility\RestHelper;
 use Psr\Http\Message\ResponseInterface;
-use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -102,12 +102,12 @@ class Pi1Controller extends ActionController
 
         $documentRoot = $basePath . rtrim($this->conf['path'], '/') . '/';
         $document = self::$defaultFile . '/';
-        if (isset($this->piVars['doc']) && strpos($this->piVars['doc'], '..') === false) {
+        if (isset($this->piVars['doc']) && !str_contains($this->piVars['doc'], '..')) {
             $document = rtrim($this->piVars['doc'], '/') . '/';
         }
 
         // Sources are requested, if allowed and available, return them
-        if ($this->conf['publishSources'] && GeneralUtility::isFirstPartOfStr($document, '_sources/')) {
+        if ($this->conf['publishSources'] && str_starts_with($document, '_sources/')) {
             $sourceFile = rtrim($document, '/');
             $lastDot = strrpos($sourceFile, '.');
             if ($lastDot === false || $lastDot < strrpos($sourceFile, '/')) {
@@ -115,7 +115,7 @@ class Pi1Controller extends ActionController
                 $sourceFile .= '.txt';
             }
             // Security check
-            if (substr($sourceFile, -4) === '.txt' && strpos(realpath($documentRoot . $sourceFile), realpath($documentRoot)) === 0) {
+            if (substr($sourceFile, -4) === '.txt' && str_starts_with(realpath($documentRoot . $sourceFile), realpath($documentRoot))) {
                 // Will exit program normally
                 RestHelper::showSources($documentRoot . $sourceFile);
             }
@@ -314,7 +314,7 @@ class Pi1Controller extends ActionController
             case 'next':
                 $nextDocument = self::$sphinxReader->getNextDocument();
                 if ($nextDocument !== null) {
-                    if ($document === $this->getDefaultFile() . '/' && strpos($nextDocument['link'], '../') !== 0) {
+                    if ($document === $this->getDefaultFile() . '/' && !str_starts_with($nextDocument['link'], '../')) {
                         $nextDocumentPath = $documentRoot;
                     } else {
                         $nextDocumentPath = $documentRoot . $document;
@@ -508,7 +508,7 @@ JS;
         }
 
         if ($nextDocument !== null) {
-            if ($document === $this->getDefaultFile() . '/' && strpos($nextDocument['link'], '../') !== 0) {
+            if ($document === $this->getDefaultFile() . '/' && !str_starts_with($nextDocument['link'], '../')) {
                 $nextDocumentPath = $documentRoot;
             } else {
                 $nextDocumentPath = $documentRoot . $document;
@@ -656,7 +656,7 @@ JS;
             $conf = [
                 $this->prefixId => [
                     'doc' => substr($document, 0, -1),
-                ]
+                ],
             ];
             $link = $this->pi_getPageLink($GLOBALS['TSFE']->id, '', $conf);
             $link .= '#' . $anchor;
@@ -806,7 +806,7 @@ HTML;
      */
     public function getLink(string $document, bool $absolute = false, int $rootPage = 0): string
     {
-        if (GeneralUtility::isFirstPartOfStr($document, 'mailto:')) {
+        if (str_starts_with($document, 'mailto:')) {
             // This is an email address, not a document!
             $link = $this->cObj->typoLink('', [
                 'parameter' => $document,
@@ -836,11 +836,11 @@ HTML;
                 $urlParameters = [
                     $this->prefixId => [
                         'doc' => $doc,
-                    ]
+                    ],
                 ];
             }
         }
-        if (strpos($document, '_downloads/') === 0 || strpos($document, '_images/') === 0) {
+        if (str_starts_with($document, '_downloads/')   || str_starts_with($document, '_images/')) {
             $basePath = self::$current['path'];
             $storage = self::$sphinxReader->getStorage();
             if ($storage !== null) {

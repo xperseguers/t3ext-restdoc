@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the TYPO3 CMS project.
  *
@@ -29,7 +30,6 @@ use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
  */
 class RestMetadataContentObject
 {
-
     /**
      * @var ContentObjectRenderer
      */

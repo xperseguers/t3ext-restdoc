@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the TYPO3 CMS project.
  *
@@ -14,7 +15,6 @@
 
 namespace Causal\Restdoc\Utility;
 
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\HttpUtility;
 
 /**
@@ -27,7 +27,6 @@ use TYPO3\CMS\Core\Utility\HttpUtility;
  */
 final class RestHelper
 {
-
     /**
      * Returns Sphinx-related metadata.
      *
@@ -88,7 +87,7 @@ final class RestHelper
      *
      * @param array &$data
      * @param string|null $currentDocument This parameter should probably be deprecated altogether, internally passed as null
-     * @param callback $callbackLinks Callback to generate Links in current context
+     * @param callable $callbackLinks Callback to generate Links in current context
      * @return bool
      * @throws \RuntimeException
      */
@@ -102,7 +101,7 @@ final class RestHelper
         $hasCurrent = false;
 
         foreach ($data as &$menuEntry) {
-            if (strpos($menuEntry['_OVERRIDE_HREF'], '../') === 0) {
+            if (str_starts_with($menuEntry['_OVERRIDE_HREF'], '../')) {
                 $menuEntry['_OVERRIDE_HREF'] = substr($menuEntry['_OVERRIDE_HREF'], 3);
             }
             if ($menuEntry['_OVERRIDE_HREF'] === $currentDocument) {
@@ -204,7 +203,7 @@ final class RestHelper
      *
      * @param string $documentRoot
      * @param array $index
-     * @param callback $callbackLinks Callback to generate Links in current context
+     * @param callable $callbackLinks Callback to generate Links in current context
      * @return string
      * @throws \RuntimeException
      */
@@ -215,17 +214,17 @@ final class RestHelper
             throw new \RuntimeException('Invalid callback for links: ' . $callableName, 1369979755);
         }
 
-        $output = '<dl>' . LF;
+        $output = '<dl>' . "\n";
         foreach ($index as $dt) {
             $relativeLinks = [];
             $numberOfDts = count($dt[1]);
             for ($i = 0; $i < $numberOfDts; $i++) {
-                if (!empty($dt[1][$i]) && GeneralUtility::isFirstPartOfStr($dt[1][$i][1], '../')) {
+                if (!empty($dt[1][$i]) && str_starts_with($dt[1][$i][1], '../')) {
                     $relativeLinks[] = [
                         'title' => $dt[1][$i][0],
                         'link' => substr($dt[1][$i][1], 3),
                     ];
-                } elseif ($i === 0 && !empty($dt[1][$i]) && is_array($dt[1][$i][0]) && GeneralUtility::isFirstPartOfStr($dt[1][$i][0][1], '../')) {
+                } elseif ($i === 0 && !empty($dt[1][$i]) && is_array($dt[1][$i][0]) && str_starts_with($dt[1][$i][0][1], '../')) {
                     $relativeLinks[] = [
                         'title' => $dt[1][$i][0][0],
                         'link' => substr($dt[1][$i][0][1], 3),
@@ -263,19 +262,19 @@ final class RestHelper
             } else {
                 $output .= htmlspecialchars($dt[0]);
             }
-            $output .= '</dt>' . LF;
+            $output .= '</dt>' . "\n";
 
             if ($dt[1]) {
-                $output .= '<dd>' . LF;
+                $output .= '<dd>' . "\n";
                 foreach ($dt[1] as $term) {
                     if ($term !== null) {
                         $output .= self::getIndexDefinitionList($documentRoot, $term, $callbackLinks);
                     }
                 }
-                $output .= '</dd>' . LF;
+                $output .= '</dd>' . "\n";
             }
         }
-        $output .= '</dl>' . LF;
+        $output .= '</dl>' . "\n";
 
         return $output;
     }

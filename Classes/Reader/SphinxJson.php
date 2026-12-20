@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the TYPO3 CMS project.
  *
@@ -29,7 +30,6 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  */
 class SphinxJson
 {
-
     /**
      * @var ResourceStorage
      */
@@ -228,7 +228,7 @@ class SphinxJson
 
         // Security check
         $fileExists = is_file($filename);
-        if ($fileExists && strpos(realpath($filename), realpath($this->path)) !== 0) {
+        if ($fileExists && !str_starts_with(realpath($filename), realpath($this->path))) {
             $fileExists = false;
         }
         if (!$fileExists && $this->fallbackToDefaultFile) {
@@ -274,9 +274,9 @@ class SphinxJson
     /**
      * Returns the BODY of the documentation.
      *
-     * @param callback $callbackLinks Callback to generate Links in current context
-     * @param callback $callbackImages function to process images in current context
-     * @param callback $callbackTags function to process some well-known tags in current context
+     * @param callable $callbackLinks Callback to generate Links in current context
+     * @param callable $callbackImages function to process images in current context
+     * @param callable $callbackTags function to process some well-known tags in current context
      * @return string
      * @throws \RuntimeException
      */
@@ -464,9 +464,9 @@ class SphinxJson
         if (preg_match('#<div class="toctree-wrapper compound">(.*?)</div>#s', $data['body'], $matches)) {
             if ($firstLevelIsMasterDocument) {
                 // Put the master document as first level
-                $toc .= '<ul>' . LF;
-                $toc .= '<li class="toctree-l0"><a class="reference internal" href="../' . $this->getDefaultFile() . '/">' . htmlspecialchars($data['title']) . '</a>' . trim($matches[1]) . LF;
-                $toc .= '</li>' . LF;
+                $toc .= '<ul>' . "\n";
+                $toc .= '<li class="toctree-l0"><a class="reference internal" href="../' . $this->getDefaultFile() . '/">' . htmlspecialchars($data['title']) . '</a>' . trim($matches[1]) . "\n";
+                $toc .= '</li>' . "\n";
                 $toc .= '</ul>';
             } else {
                 $toc .= trim($matches[1]);
@@ -531,7 +531,7 @@ class SphinxJson
      * Returns the Table Of Contents (TOC) of the documentation
      * for the current document.
      *
-     * @param callback $callbackLinks Callback to generate Links in current context
+     * @param callable $callbackLinks Callback to generate Links in current context
      * @return string
      * @throws \RuntimeException
      */
@@ -586,8 +586,8 @@ class SphinxJson
 
         $content = file_get_contents($filename);
         // Remove ASCII comments at the beginning of the file
-        while (strpos($content, '#') === 0) {
-            $content = substr($content, strpos($content, LF) + 1);
+        while (str_starts_with($content, '#')) {
+            $content = substr($content, strpos($content, "\n") + 1);
         }
         // Uncompress the references
         if (function_exists('zlib_decode')) {
@@ -596,7 +596,7 @@ class SphinxJson
             $content = gzuncompress($content);
         }
 
-        $lines = explode(LF, $content);
+        $lines = explode("\n", $content);
 
         $references = [];
         foreach ($lines as $line) {
@@ -629,7 +629,7 @@ class SphinxJson
      * Replaces links in a ReStructuredText document.
      *
      * @param string $content
-     * @param callback $callbackLinks function to generate Links in current context
+     * @param callable $callbackLinks function to generate Links in current context
      * @param bool $relativeToDefaultDocument
      * @return string
      */
@@ -645,7 +645,7 @@ class SphinxJson
                     // External URL
                     return $matches[0];
                 }
-                if (GeneralUtility::isFirstPartOfStr($matches[2], 'mailto:')) {
+                if (str_starts_with($matches[2], 'mailto:')) {
                     // Email address
                     $email = preg_replace_callback('/(&#(\d{2});)/', static function ($m) {
                         return chr($m[2]);
@@ -654,29 +654,29 @@ class SphinxJson
 
                     return $matches[1] . $link;
                 }
-                if (strpos($matches[2], '#') === 0) {
+                if (str_starts_with($matches[2], '#')) {
                     $anchor = $matches[2];
                 }
 
                 if ($anchor !== '') {
                     $document .= $anchor;
-                } elseif (GeneralUtility::isFirstPartOfStr($matches[2], '_sources/')) {
+                } elseif (str_starts_with($matches[2], '_sources/')) {
                     $document = $matches[2];
                 } else {
                     if ($relativeToDefaultDocument) {
                         $currentDocumentDepth = count(explode('/', $document)) - 1;
-                        if (GeneralUtility::isFirstPartOfStr($matches[2], '../')) {
+                        if (str_starts_with($matches[2], '../')) {
                             $currentDocumentDepth--;
                         }
                         // Pretend the link was generated relative to current document
                         $matches[2] = str_repeat('../', $currentDocumentDepth) . $matches[2];
                     }
                     $segments = explode('/', substr($document, 0, -1));
-                    if (count($segments) === 1 && !GeneralUtility::isFirstPartOfStr($matches[2], '../')) {
+                    if (count($segments) === 1 && !str_starts_with($matches[2], '../')) {
                         // $document's last part is a document, not a directory
                         $matches[2] = '../' . $matches[2];
                     }
-                    if (GeneralUtility::isFirstPartOfStr($matches[2], '../')) {
+                    if (str_starts_with($matches[2], '../')) {
                         $document = substr($document, 0, strrpos(rtrim($document, '/'), '/'));
                     }
                     $absolute = RestHelper::relativeToAbsolute($self->getPath() . $document, $matches[2]);
@@ -698,7 +698,7 @@ class SphinxJson
      * Replaces images in a reST document.
      *
      * @param string $content
-     * @param callback $callbackImages function to process images in current context
+     * @param callable $callbackImages function to process images in current context
      * @return string
      * @link http://w-shadow.com/blog/2009/10/20/how-to-extract-html-tags-and-their-attributes-with-php/
      */
@@ -769,7 +769,7 @@ class SphinxJson
      *
      * @param string $content
      * @param string $tagName
-     * @param callback $callbackTags function to process matched tags in current context
+     * @param callable $callbackTags function to process matched tags in current context
      * @return string
      */
     protected function processTags(string $content, string $tagName, callable $callbackTags): string
