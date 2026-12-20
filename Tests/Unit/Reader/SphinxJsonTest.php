@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the TYPO3 CMS project.
  *
@@ -12,70 +13,62 @@
  * The TYPO3 project - inspiring people to share!
  */
 
-namespace Causal\Restdoc\Tests\Functional\Reader;
+namespace Causal\Restdoc\Tests\Unit\Reader;
 
 use Causal\Restdoc\Reader\SphinxJson;
-use TYPO3\CMS\Core\Core\Environment;
+use PHPUnit\Framework\Attributes\Test;
+use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
  * Testcase for class \Causal\Restdoc\Reader\SphinxJson.
  */
-class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
+class SphinxJsonTest extends UnitTestCase
 {
-
     /** @var string */
     protected $fixturePath;
 
-    /** @var \Causal\Restdoc\Reader\SphinxJson */
+    /** @var SphinxJson */
     protected $sphinxReader;
 
     /** @var mixed */
     protected $buffer;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
-        $pathSite = Environment::getPublicPath() . '/';
-        $this->fixturePath = substr(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('restdoc') . 'Tests/Functional/Fixtures/_build/json/', strlen($pathSite));
-        $this->sphinxReader = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(SphinxJson::class);
+        parent::setUp();
+        $this->fixturePath = dirname(__DIR__, 2) . '/Fixtures/_build/json/';
+        $this->sphinxReader = new SphinxJson();
     }
 
-    public function tearDown(): void
+    protected function tearDown(): void
     {
+        parent::tearDown();
         unset($this->fixturePath, $this->sphinxReader, $this->buffer);
     }
 
-    /**
-     * @expectedException \RuntimeException
-     * @test
-     */
+    #[Test]
     public function pathIsMandatory(): void
     {
+        $this->expectException(\RuntimeException::class);
         // No path specified
         $this->sphinxReader->load();
     }
 
-    /**
-     * @expectedException \RuntimeException
-     * @test
-     */
+    #[Test]
     public function documentIsMandatory(): void
     {
-        $pathSite = Environment::getPublicPath() . '/';
-        $this->sphinxReader->setPath($pathSite . $this->fixturePath);
+        $this->expectException(\RuntimeException::class);
+        $this->sphinxReader->setPath($this->fixturePath);
         $this->sphinxReader->load();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canLoadExistingDocument(): void
     {
         self::assertTrue($this->initializeReader('index/'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canExtractTitle(): void
     {
         $this->initializeReader('intro/');
@@ -84,9 +77,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
         self::assertEquals($expected, $value);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canExtractSourceName(): void
     {
         $this->initializeReader('intro/');
@@ -95,9 +86,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
         self::assertEquals($expected, $value);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canExtractCurrentPageName(): void
     {
         $this->initializeReader('intro/');
@@ -106,9 +95,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
         self::assertEquals($expected, $value);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canRetrieveListOfLabels(): void
     {
         $this->initializeReader('index/');
@@ -119,9 +106,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
         self::assertEquals('Some Other Chapter', $references['subdirectory']['some_other_chapter']['title']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canExtractTableOfContentsForIndex(): void
     {
         $this->initializeReader('index/');
@@ -137,9 +122,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
         self::assertEquals($expectedLinks, $this->buffer);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canExtractTableOfContentsForChapterIntroduction(): void
     {
         $this->initializeReader('intro/');
@@ -154,9 +137,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
         self::assertEquals($expectedLinks, $this->buffer);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canExtractPreviousDocumentInSameDirectory(): void
     {
         $this->initializeReader('intro/');
@@ -168,9 +149,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
         self::assertEquals($expected, $value);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canExtractPreviousDocumentInOtherDirectory(): void
     {
         $this->initializeReader('subdirectory/index/');
@@ -182,9 +161,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
         self::assertEquals($expected, $value);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canExtractNextDocumentInSameDirectory(): void
     {
         $this->initializeReader('index/');
@@ -196,9 +173,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
         self::assertEquals($expected, $value);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canExtractNextDocumentInOtherDirectory(): void
     {
         $this->initializeReader('intro/');
@@ -210,9 +185,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
         self::assertEquals($expected, $value);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function canExtractIndexEntries(): void
     {
         $this->initializeReader('genindex/');
@@ -243,8 +216,7 @@ class SphinxJsonTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
      */
     protected function initializeReader(string $document): bool
     {
-        $pathSite = Environment::getPublicPath() . '/';
-        $this->sphinxReader->setPath($pathSite . $this->fixturePath);
+        $this->sphinxReader->setPath($this->fixturePath);
         $this->sphinxReader->setDocument($document);
         return $this->sphinxReader->load();
     }

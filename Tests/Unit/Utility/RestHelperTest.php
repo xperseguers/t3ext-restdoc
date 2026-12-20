@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the TYPO3 CMS project.
  *
@@ -15,16 +16,15 @@
 namespace Causal\Restdoc\Tests\Unit\Utility;
 
 use Causal\Restdoc\Utility\RestHelper;
+use PHPUnit\Framework\Attributes\Test;
+use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
  * Testcase for class \Causal\Restdoc\Utility\RestHelper.
  */
-class RestHelperTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
+class RestHelperTest extends UnitTestCase
 {
-
-    /**
-     * @test
-     */
+    #[Test]
     public function oneLevelMenuHtmlCanBeExtractedAsArray(): void
     {
         $html = <<<HTML
@@ -43,7 +43,7 @@ HTML;
                     0 => 'Menu 1',
                     1 => 'Menu 2',
                     2 => 'Menu 3',
-                ]
+                ],
             ],
         ];
 
@@ -51,9 +51,7 @@ HTML;
         self::assertEquals($expected, $arr);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function twoLevelMenuHtmlCanBeExtractedAsArray(): void
     {
         $html = <<<HTML
@@ -77,11 +75,11 @@ HTML;
                     1 => [
                         0 => 'Menu 2',
                         'ul' => [
-                            'li' => 'Menu 2.1'
+                            'li' => 'Menu 2.1',
                         ],
                     ],
                     2 => 'Menu 3',
-                ]
+                ],
             ],
         ];
 
@@ -89,9 +87,7 @@ HTML;
         self::assertEquals($expected, $arr);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function menuCanContainFormatting(): void
     {
         $html = <<<HTML
