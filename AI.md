@@ -712,3 +712,7 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
   → CType `restdoc_pi1` (all records, restrictions removed, FlexForm untouched) and `be_groups.explicit_allowdeny` `tt_content:list_type:restdoc_pi1` →
   `tt_content:CType:restdoc_pi1`. The column `list_type` is no longer in the TYPO3 v14 schema: the wizard does nothing when it does not exist; the
   functional test adds it on v14. `typo3/cms-install` added to `require`.
+
+### Backend preview
+
+- `Preview\PluginPreviewRenderer` (set as `previewRenderer` of the CType): mode, documentation path (red badge when it cannot be resolved), page of the documentation for SEARCH/REFERENCES. Reads the raw FlexForm on v13 and v14 (`getRow()` on v14).

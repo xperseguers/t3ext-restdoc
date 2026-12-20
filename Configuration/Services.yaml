@@ -34,3 +34,7 @@ services:
   # Upgrade wizard (registered through its attribute)
   Causal\Restdoc\Updates\PluginCTypeUpdateWizard:
     public: true
+
+  # Instantiated by the page module through GeneralUtility::makeInstance()
+  Causal\Restdoc\Preview\PluginPreviewRenderer:
+    public: true

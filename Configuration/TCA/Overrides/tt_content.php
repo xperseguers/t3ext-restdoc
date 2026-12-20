@@ -34,3 +34,6 @@ use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
         );
     }
 })();
+
+// Summary of the configuration in the page module
+$GLOBALS['TCA']['tt_content']['types']['restdoc_pi1']['previewRenderer'] = \Causal\Restdoc\Preview\PluginPreviewRenderer::class;
