@@ -24,6 +24,7 @@ use Causal\Restdoc\Resource\DocumentRoot;
 use Causal\Restdoc\Resource\DocumentRootResolver;
 use Causal\Restdoc\Resource\InvalidDocumentRootException;
 use Causal\Restdoc\Routing\ChapterNormalizer;
+use Causal\Restdoc\Routing\DocumentUrlBuilder;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
@@ -53,6 +54,7 @@ class Pi1
         private readonly ChapterNormalizer $chapterNormalizer,
         private readonly FlexFormService $flexFormService,
         private readonly BodyRenderer $bodyRenderer,
+        private readonly DocumentUrlBuilder $urlBuilder,
     ) {}
 
     public function setContentObjectRenderer(ContentObjectRenderer $cObj): void
@@ -78,7 +80,7 @@ class Pi1
         }
 
         $reader = $this->createReader($request, $settings, $documentRoot);
-        $output = $this->render($settings, $reader, $request);
+        $output = $this->render($settings, $reader, $request, $documentRoot);
 
         $baseWrap = $settings->configuration['baseWrap.'] ?? null;
         if (is_array($baseWrap)) {
@@ -91,15 +93,14 @@ class Pi1
         return '<div class="tx-restdoc-pi1">' . $output . '</div>';
     }
 
-    private function render(PluginSettings $settings, SphinxJson $reader, ServerRequestInterface $request): string
+    private function render(PluginSettings $settings, SphinxJson $reader, ServerRequestInterface $request, DocumentRoot $documentRoot): string
     {
         return match ($settings->mode) {
             'BODY' => $this->bodyRenderer->render(
                 $reader,
                 $settings,
                 $request,
-                // TODO (AI.md step 9): URL generation through the routing, links are left untouched for now
-                static fn(string $document): string => $document
+                $this->urlBuilder->createLinkBuilder($request, $documentRoot, $settings->defaultFile)
             ),
             'TITLE' => $reader->getTitle(),
             'FILENAME' => $reader->getJsonFilename(),

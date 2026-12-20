@@ -608,8 +608,26 @@ Done:
   Consequence: `Classes/Routing/Enhancer/RestdocPluginEnhancer.php` is probably unnecessary; remaining routing work
   is URL *generation* (step 9), auto-discovery of `limitToPages` (optional), `index`/legacy redirects (11b) and the page-slug
   collision test with the real Search page. Still to check on **v13** via CI (the run of the matrix decides).
-* **Gotcha found**: the default constant `plugin.tx_restdoc.defaultFile = Index` is wrong for the root document of the
-  lionsbase build (`index.fjson`); production sets `index` explicitly. Decide the default (steps 9–10).
+* **Gotcha found, resolved in step 9**: the default `plugin.tx_restdoc.defaultFile = Index` was wrong for the root document of
+  the lionsbase build (`index.fjson`). Owner decision: the default is now lowercase **`index`** (constants + `PluginSettings`).
 * Tests: 58 unit tests + functional frontend tests (`Tests/Functional/Plugin/Pi1Test`: CType registered, root document,
   chapter through routing, 404, traversal). PHPStan baseline down from 74 to 6 errors.
 * `README.md` added (with the Crowdin badge).
+
+### 2026-12-20 — Step 9 on `feature/document-url-builder`: `DocumentUrlBuilder`
+
+* `Routing\DocumentReference` parses what the reader hands to the link callback (`General/Index/#frag`, `x/?q=1`, `_images/…`,
+  `_downloads/…`, `mailto:`, `.html`), `Routing\DocumentUrlBuilder` generates the URL **through the site's router**
+  (`$site->getRouter()->generateUri()`, parameters `tx_restdoc_pi1[doc]`, `_language`), relative or absolute; assets
+  (`_images/`, `_downloads/`) link to the real files under the document root. `createLinkBuilder()` returns the callback for
+  `SphinxJson::getBody()`; `Pi1` BODY uses it, so **body links are now transparent URLs** (`/…/english/General/Introduction/Architecture.html#frag`,
+  cross-tree links included) — no `cHash`, no `tx_restdoc_pi1` in the HTML.
+* Round-trip functional tests: generated URL → frontend request → right chapter (root, chapter, directory index).
+* **Realistic test tree** (root `/` + page `English` at `/resources/documentation/english`): the bare page URL
+  `/resources/documentation/english.html` serves the root document and chapters hang below it — the Plugin enhancer with
+  `limitToPages` coexists with the plain page match. Beware: a *site root* page (slug `/`) used as documentation page with the
+  `.html` PageType suffix yields `/.html` — not a production layout, avoid in tests.
+* Test fixtures load the extension TypoScript with `['constants' => […], 'setup' => […]]` (constants file needed for
+  `{$plugin.tx_restdoc.*}`).
+* Left for later: `_sources/…` URLs (step 13: currently treated as a chapter), obfuscation of `mailto:` (returned as is),
+  `highlight` query parameter of the search results (would get a `cHash`, step 13), language-sibling links (step 12).

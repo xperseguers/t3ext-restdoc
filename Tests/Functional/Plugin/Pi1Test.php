@@ -54,7 +54,7 @@ class Pi1Test extends FunctionalTestCase
                     'type' => 'Plugin',
                     'namespace' => 'tx_restdoc_pi1',
                     'routePath' => '/{doc}',
-                    'limitToPages' => [1],
+                    'limitToPages' => [2],
                     'requirements' => ['doc' => '.+'],
                     'static' => ['doc' => true],
                 ],
@@ -62,11 +62,11 @@ class Pi1Test extends FunctionalTestCase
         ];
         $siteWriter->write('restdoc', $configuration);
         $this->setUpFrontendRootPage(1, [
-            'EXT:restdoc/Configuration/TypoScript/setup.typoscript',
-            'EXT:restdoc/Tests/Functional/Fixtures/Frontend.typoscript',
-        ], [
-            // The root document of a Sphinx build is "index"
-            'constants' => 'plugin.tx_restdoc.defaultFile = index',
+            'constants' => ['EXT:restdoc/Configuration/TypoScript/constants.typoscript'],
+            'setup' => [
+                'EXT:restdoc/Configuration/TypoScript/setup.typoscript',
+                'EXT:restdoc/Tests/Functional/Fixtures/Frontend.typoscript',
+            ],
         ]);
     }
 
@@ -82,7 +82,7 @@ class Pi1Test extends FunctionalTestCase
     #[Test]
     public function rootDocumentIsRendered(): void
     {
-        $response = $this->executeFrontendSubRequest(new InternalRequest('http://localhost/'));
+        $response = $this->executeFrontendSubRequest(new InternalRequest('http://localhost/resources/documentation/english.html'));
 
         self::assertSame(200, $response->getStatusCode());
         $body = (string)$response->getBody();
@@ -94,18 +94,27 @@ class Pi1Test extends FunctionalTestCase
     public function chapterIsSelectedByTheDocumentArgument(): void
     {
         $response = $this->executeFrontendSubRequest(
-            new InternalRequest('http://localhost/General/Introduction/Architecture.html')
+            new InternalRequest('http://localhost/resources/documentation/english/General/Introduction/Architecture.html')
         );
 
         self::assertSame(200, $response->getStatusCode());
-        self::assertStringContainsString('Architecture of LionsBase', (string)$response->getBody());
+        $body = (string)$response->getBody();
+        self::assertStringContainsString('Architecture of LionsBase', $body);
+        // Links are rewritten to transparent URLs
+        self::assertStringContainsString('href="/resources/documentation/english/General/Introduction/Architecture.html#img-architecture-overview"', $body);
+        // ... including links to other manuals of the same tree
+        self::assertStringContainsString('href="/resources/documentation/english/LionsBaseMobile/IOS/05-2-0.html#lionsbase-mobile-ios-520-exchange"', $body);
+        // ... and images are served from the documentation itself
+        self::assertStringContainsString('src="/fileadmin/_rest/lionsbase/en/_images/Exchange-Information.png"', $body);
+        self::assertStringNotContainsString('cHash', $body);
+        self::assertStringNotContainsString('tx_restdoc_pi1', $body);
     }
 
     #[Test]
     public function unknownChapterAnswersNotFound(): void
     {
         $response = $this->executeFrontendSubRequest(
-            new InternalRequest('http://localhost/Nope/Missing.html')
+            new InternalRequest('http://localhost/resources/documentation/english/Nope/Missing.html')
         );
 
         self::assertSame(404, $response->getStatusCode());

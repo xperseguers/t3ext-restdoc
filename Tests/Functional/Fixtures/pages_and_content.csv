@@ -1,6 +1,7 @@
 "pages",,,,,
 ,"uid","pid","title","is_siteroot","slug"
-,1,0,"Documentation",1,"/"
+,1,0,"Home",1,"/"
+,2,1,"English",0,"/resources/documentation/english"
 "tt_content",,,,,,
 ,"uid","pid","CType","header","pi_flexform",
-,1,1,"restdoc_pi1","Doc","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""path""><value index=""vDEF"">fileadmin/_rest/lionsbase/en/</value></field><field index=""mode""><value index=""vDEF"">BODY</value></field></language></sheet></data></T3FlexForms>"
+,1,2,"restdoc_pi1","Doc","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""path""><value index=""vDEF"">fileadmin/_rest/lionsbase/en/</value></field><field index=""mode""><value index=""vDEF"">BODY</value></field></language></sheet></data></T3FlexForms>"

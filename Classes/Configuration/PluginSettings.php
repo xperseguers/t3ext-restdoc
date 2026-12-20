@@ -88,7 +88,7 @@ final class PluginSettings
 
         return new self(
             trim((string)($configuration['path'] ?? '')),
-            trim((string)($configuration['defaultFile'] ?? '')) ?: 'Index',
+            trim((string)($configuration['defaultFile'] ?? '')) ?: 'index',
             $mode,
             $rootPage,
             (bool)(int)($configuration['showPermanentLink'] ?? 0),

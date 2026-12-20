@@ -29,7 +29,7 @@ class PluginSettingsTest extends UnitTestCase
         $settings = PluginSettings::fromArray([]);
 
         self::assertSame('', $settings->path);
-        self::assertSame('Index', $settings->defaultFile);
+        self::assertSame('index', $settings->defaultFile);
         self::assertSame('', $settings->mode);
         self::assertTrue($settings->advertiseSphinx);
         self::assertTrue($settings->addHeadPagination);
