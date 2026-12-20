@@ -729,3 +729,7 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
 - Introduction (no more Backend/YouTube claims, feature list), Users Manual (modes list, default file `index`/`.fjson`), Known problems, To-Do, Links, `Settings.yml` cleaned up;
   new chapter `Migration/` (from 2.x: wizard, routing, events, sitemap, TypoScript).
 - Still missing: real screenshots (the `|plugin_options|` / `|finger|` substitutions do not resolve in render-guides) and the `t3tsref:cobjects` interlink warning.
+
+### Deferred
+
+- `ext_emconf.php` deprecation on TYPO3 v14.3 (composer.json `version` / `providesPackages`): intentionally not handled, to be done when v15 support starts.
