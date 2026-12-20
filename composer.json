@@ -23,10 +23,12 @@
   "license": "GPL-2.0-or-later",
   "require": {
     "php": ">=8.2.0 <=8.6.99",
-    "typo3/cms-core": "^13 || ^14",
     "ext-dom": "*",
     "ext-json": "*",
-    "ext-zlib": "*"
+    "ext-zlib": "*",
+    "typo3/cms-core": "^13 || ^14",
+    "typo3/cms-extbase": "^13 || ^14",
+    "typo3/cms-frontend": "^13 || ^14"
   },
   "autoload": {
     "psr-4": {
@@ -41,5 +43,40 @@
     "typo3/cms": {
       "extension-key": "restdoc"
     }
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "~3.95.10",
+    "phpstan/phpstan": "2.4.0",
+    "phpunit/phpunit": "^10.5 || ^11.2.5 || ^12.5",
+    "typo3/testing-framework": "^8.3 || ^9.2"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Causal\\Restdoc\\Tests\\": "Tests/"
+    }
+  },
+  "scripts": {
+    "cs": [
+      "php-cs-fixer fix -v --dry-run --config .php-cs-fixer.php"
+    ],
+    "csfix": [
+      "php-cs-fixer fix -v --config .php-cs-fixer.php"
+    ],
+    "test": [
+      "./vendor/bin/phpunit -c Tests/phpunit.xml.dist"
+    ],
+    "test-functional": [
+      "./vendor/bin/phpunit -c Tests/phpunit-functional.xml.dist"
+    ],
+    "stan": [
+      "./vendor/bin/phpstan analyse --memory-limit=1G"
+    ]
+  },
+  "config": {
+    "allow-plugins": {
+      "typo3/cms-composer-installers": true,
+      "typo3/class-alias-loader": true
+    },
+    "sort-packages": true
   }
 }

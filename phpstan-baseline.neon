@@ -1,0 +1,235 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$LLkey\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$LOCAL_LANG\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$LOCAL_LANG_charset\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$LOCAL_LANG_loaded\.$#'
+			identifier: property.notFound
+			count: 2
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$altLLkey\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$cObj\.$#'
+			identifier: property.notFound
+			count: 14
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$extKey\.$#'
+			identifier: property.notFound
+			count: 7
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$piVars\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$pi_checkCHash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$prefixId\.$#'
+			identifier: property.notFound
+			count: 6
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Access to an undefined property Causal\\Restdoc\\Controller\\Pi1Controller\:\:\$scriptRelPath\.$#'
+			identifier: property.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Call to an undefined method Causal\\Restdoc\\Controller\\Pi1Controller\:\:pi_getFFvalue\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Call to an undefined method Causal\\Restdoc\\Controller\\Pi1Controller\:\:pi_getLL\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Call to an undefined method Causal\\Restdoc\\Controller\\Pi1Controller\:\:pi_getPageLink\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Call to an undefined method Causal\\Restdoc\\Controller\\Pi1Controller\:\:pi_initPIflexForm\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Call to an undefined method Causal\\Restdoc\\Controller\\Pi1Controller\:\:pi_wrapInBaseClass\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Call to an undefined method TYPO3\\CMS\\Core\\Database\\Query\\QueryBuilder\:\:execute\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments mixed, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Expression "\$this\-\>renderingConfig\[\$tsKey\]\[''renderObj''\]" on a separate line does not do anything\.$#'
+			identifier: expr.resultUnused
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 2
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Method Causal\\Restdoc\\Controller\\Pi1Controller\:\:main\(\) invoked with 2 parameters, 0 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Method Causal\\Restdoc\\Controller\\Pi1Controller\:\:main\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$conf$#'
+			identifier: parameter.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$content$#'
+			identifier: parameter.notFound
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Parameter \#3 \$renewCache of method TYPO3\\CMS\\Core\\Localization\\LocalizationFactory\:\:getParsedData\(\) expects bool, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Undefined variable\: \$conf$#'
+			identifier: variable.undefined
+			count: 1
+			path: Classes/Controller/Pi1Controller.php
+
+		-
+			message: '#^Call to an undefined method Doctrine\\DBAL\\Result\:\:fetchAll\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Hooks/TableOfContents.php
+
+		-
+			message: '#^Call to an undefined method TYPO3\\CMS\\Core\\Database\\Query\\Expression\\ExpressionBuilder\:\:orX\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Hooks/TableOfContents.php
+
+		-
+			message: '#^Call to an undefined method TYPO3\\CMS\\Core\\Database\\Query\\QueryBuilder\:\:execute\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Hooks/TableOfContents.php
+
+		-
+			message: '#^Call to method getDefaultFile\(\) on an unknown class Causal\\Restdoc\\Controller\\Pi1\\Pi1Controller\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Hooks/TableOfContents.php
+
+		-
+			message: '#^Call to method getLink\(\) on an unknown class Causal\\Restdoc\\Controller\\Pi1\\Pi1Controller\.$#'
+			identifier: class.notFound
+			count: 4
+			path: Classes/Hooks/TableOfContents.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$plugin contains unknown class Causal\\Restdoc\\Controller\\Pi1\\Pi1Controller\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Hooks/TableOfContents.php
+
+		-
+			message: '#^Property Causal\\Restdoc\\Hooks\\TableOfContents\:\:\$pObj has unknown class Causal\\Restdoc\\Controller\\Pi1\\Pi1Controller as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: Classes/Hooks/TableOfContents.php
+
+		-
+			message: '#^Parameter \#1 \$codepoint of function chr expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: Classes/Reader/SphinxJson.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between TYPO3\\CMS\\Core\\Resource\\ResourceStorage and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: Classes/Reader/SphinxJson.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between bool and 5 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: Classes/Reader/SphinxJson.php
+
+		-
+			message: '#^Call to an undefined method TYPO3\\CMS\\Core\\Database\\Query\\QueryBuilder\:\:execute\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: Classes/Routing/Enhancer/RestdocPluginEnhancer.php
+
+		-
+			message: '#^Offset ''namespace'' on non\-empty\-array on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: Classes/Routing/Enhancer/RestdocPluginEnhancer.php
+
+		-
+			message: '#^Call to an undefined static method TYPO3\\CMS\\Core\\Utility\\HttpUtility\:\:setResponseCodeAndExit\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: Classes/Utility/RestHelper.php
