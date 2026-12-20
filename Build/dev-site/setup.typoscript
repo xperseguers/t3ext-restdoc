@@ -108,8 +108,7 @@ lib.restdoc.recent.setup.RECENT.renderObj.special.limit = 5
 
 # No sidebar on the search pages, as on lionsbase.org (sys_template #27-#32): their chapter is not meant to be browsed
 [page["uid"] in [1005, 1006]]
-    lib.restdoc.toc >
-    lib.restdoc.recent >
-    lib.restdoc.quickNavigation >
-    lib.restdoc.breadcrumb.setup.BREADCRUMB.renderObj.special.userFunc.type = rootline_breadcrumb
+    lib.restdoc.toc = TEXT
+    lib.restdoc.recent = TEXT
+    lib.restdoc.quickNavigation = TEXT
 [END]
