@@ -18,7 +18,9 @@ declare(strict_types=1);
 namespace Causal\Restdoc\Tests\Functional\Plugin;
 
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools;
 use TYPO3\CMS\Core\Configuration\SiteWriter;
+use TYPO3\CMS\Core\Schema\TcaSchemaFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -76,7 +78,27 @@ class Pi1Test extends FunctionalTestCase
         $values = array_column($GLOBALS['TCA']['tt_content']['columns']['CType']['config']['items'], 'value');
 
         self::assertContains('restdoc_pi1', $values);
-        self::assertStringContainsString('Pi1.xml', (string)$GLOBALS['TCA']['tt_content']['types']['restdoc_pi1']['columnsOverrides']['pi_flexform']['config']['ds']);
+    }
+
+    #[Test]
+    public function flexFormIsResolvedForTheContentType(): void
+    {
+        // Editing the plugin in the backend needs a data structure for the field "pi_flexform"
+        $flexFormTools = GeneralUtility::makeInstance(FlexFormTools::class);
+        $row = ['uid' => 1, 'pid' => 2, 'CType' => 'restdoc_pi1', 'list_type' => ''];
+        // The schema is required by TYPO3 v14, ignored by v13
+        $schema = $this->get(TcaSchemaFactory::class)->get('tt_content');
+        $identifier = $flexFormTools->getDataStructureIdentifier(
+            $GLOBALS['TCA']['tt_content']['columns']['pi_flexform'],
+            'tt_content',
+            'pi_flexform',
+            $row,
+            $schema
+        );
+        $dataStructure = $flexFormTools->parseDataStructureByIdentifier($identifier, $schema);
+
+        self::assertArrayHasKey('path', $dataStructure['sheets']['sDEF']['ROOT']['el']);
+        self::assertArrayHasKey('mode', $dataStructure['sheets']['sDEF']['ROOT']['el']);
     }
 
     #[Test]

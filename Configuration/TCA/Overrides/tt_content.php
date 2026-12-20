@@ -25,7 +25,7 @@ use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
         ExtensionManagementUtility::addPlugin($item, $flexForm);
     } else {
         ExtensionManagementUtility::addPlugin($item, 'CType', 'restdoc');
-        $GLOBALS['TCA']['tt_content']['types'][$cType]['columnsOverrides']['pi_flexform']['config']['ds'] = $flexForm;
+        ExtensionManagementUtility::addPiFlexFormValue('*', $flexForm, $cType);
         ExtensionManagementUtility::addToAllTCAtypes(
             'tt_content',
             '--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:plugin, pi_flexform',
