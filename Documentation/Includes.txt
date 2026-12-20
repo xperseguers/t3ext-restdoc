@@ -24,13 +24,7 @@
 .. EXTERNAL LINKS
 .. --------------------------------------------------
 
-.. _`5 min tutorial video`: https://www.youtube.com/watch?v=YeGqHMDT7R8
-
-.. _`post of mine in Google+`: https://plus.google.com/117624290123792924579/posts/R5H1ZUMcwEm
-
 .. _reStructuredText: https://docutils.sourceforge.io/rst.html
-
-.. _`setup.txt`: https://github.com/xperseguers/t3ext-restdoc/blob/master/Configuration/TypoScript/setup.txt
 
 .. _SEO: https://en.wikipedia.org/wiki/Search_engine_optimization
 
@@ -38,8 +32,6 @@
 
 .. _`Tips and Tricks`: https://wiki.typo3.org/Tips_and_Tricks_%28reST%29
 
-.. _`TypoScript snippets`: https://github.com/xperseguers/t3ext-restdoc/tree/master/Resources/Private/Examples
+.. _`setup.txt`: https://github.com/xperseguers/t3ext-restdoc/blob/master/Configuration/TypoScript/setup.typoscript
 
 .. _Wappalizer: https://www.wappalyzer.com/
-
-.. _`Webmaster Central Blog`: https://webmasters.googleblog.com/2011/09/pagination-with-relnext-and-relprev.html

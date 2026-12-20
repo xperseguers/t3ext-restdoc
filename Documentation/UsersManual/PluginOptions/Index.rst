@@ -10,12 +10,38 @@
 Plugin options
 --------------
 
-The plugin options let you choose whether the content of the file (BODY), the
-table of contents (TOC), the master table of contents (MASTER_TOC), the quick
-navigation (QUICK_NAVIGATION) or a list of references (REFERENCES) should be
-generated. The table of contents is in fact a contextual menu for the current
-chapter, aka a "mini-toc" whereas the quick navigation shows previous/next
-links, typically after the content of the file, in a footer.
+The plugin options let you choose what should be generated:
+
+BODY
+   The content of the chapter.
+
+TOC
+   The table of contents, in fact a contextual menu for the current chapter,
+   aka a "mini-toc", with the previous and next topics.
+
+MASTER_TOC
+   The master table of contents, i.e. the whole documentation.
+
+BREADCRUMB
+   The path from the documentation's root to the current chapter, to be merged
+   with the breadcrumb menu of your website.
+
+RECENT
+   The most recently modified chapters.
+
+QUICK_NAVIGATION
+   Previous/next links, typically after the content of the file, in a footer.
+
+REFERENCES
+   The index of the documentation (page ``genindex``), i.e. the list of
+   references.
+
+SEARCH
+   A search form.
+
+The plugin is a dedicated content type ("Sphinx Documentation Viewer") of the
+"Plugins" tab of the new content element wizard. All modes of a page normally
+share the very same documentation root (``path``).
 
 |plugin_options|
 

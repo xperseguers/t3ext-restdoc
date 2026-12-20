@@ -67,6 +67,7 @@ Sphinx Documentation Viewer Plugin
    AdministratorManual/Index
    Configuration/Index
    Development/Index
+   Migration/Index
    KnownProblems/Index
    ToDoList/Index
    ChangeLog/Index

@@ -723,3 +723,9 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
   plus `Resources/Public/Css/bootstrap5.css` (permalink `headerlink` visible on hover only). Existing installations must re-select the static template.
 - Gotcha: menu entries are virtual pages (uid 0), typolink cannot be built, so TMENU `ATagParams` is ignored; link classes are injected with `allStdWrap.replacement`.
 - Demo site (`Build/dev-site`) now uses Bootstrap 5.3 (CDN) with a navbar/grid template.
+
+### Documentation review
+
+- Introduction (no more Backend/YouTube claims, feature list), Users Manual (modes list, default file `index`/`.fjson`), Known problems, To-Do, Links, `Settings.yml` cleaned up;
+  new chapter `Migration/` (from 2.x: wizard, routing, events, sitemap, TypoScript).
+- Still missing: real screenshots (the `|plugin_options|` / `|finger|` substitutions do not resolve in render-guides) and the `t3tsref:cobjects` interlink warning.

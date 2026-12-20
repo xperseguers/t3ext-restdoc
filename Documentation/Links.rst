@@ -27,7 +27,7 @@ Links
    https://crowdin.com/project/typo3-extension-restdoc
 
 :Contact:
-   `@xperseguers <https://twitter.com/xperseguers>`__
+   `@xperseguers <https://github.com/xperseguers>`__
 
 
 .. _links-how-to-contribute:
@@ -46,14 +46,14 @@ the
 Contribution rules
 """"""""""""""""""
 
-- There must be a ticket in the project's bug tracker explaining the problem /
+- There must be an issue in the project's bug tracker explaining the problem /
   the suggested enhancement
-- `PSR-12`_ coding guidelines are enforced
+- Coding guidelines (PHP-CS-Fixer), PHPStan and the tests (``composer cs``,
+  ``composer stan``, ``composer test``, ``composer test-functional``) must pass
 - Commit message complies to the `format used by TYPO3`_ (the "releases:" line
   is useless here)
 - Unique logical change per patch [#]_
 
-.. _PSR-12: https://www.php-fig.org/psr/psr-12/
 .. _format used by TYPO3: https://docs.typo3.org/m/typo3/guide-contributionworkflow/master/en-us/Appendix/CommitMessage.html#commitmessage
 
 

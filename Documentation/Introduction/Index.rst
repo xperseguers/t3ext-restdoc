@@ -18,25 +18,9 @@ Introduction
 What does it do?
 ----------------
 
-.. only:: latex or missing_sphinxcontrib_youtube
-
-   This extension lets you build documentation projects written with Sphinx_
-   (the Python Documentation Generator used by the TYPO3 documentation team for
-   all official documentation) from within the TYPO3 Backend.
-   Watch `5 min tutorial video`_.
-
-.. only:: html and not missing_sphinxcontrib_youtube
-
-   This extension lets you build documentation projects written with Sphinx_
-   (the Python Documentation Generator used by the TYPO3 documentation team for
-   all official documentation) from within the TYPO3 Backend:
-
-   .. youtube:: YeGqHMDT7R8
-      :width: 100%
-
-   |
-
-.. _Sphinx: http://sphinx-doc.org/
+This extension shows documentation projects written with Sphinx_ (the Python
+Documentation Generator used by the TYPO3 documentation team for all official
+documentation) as part of your TYPO3 website, in the frontend.
 
 The name of this extension comes from the underlying markup language used by
 Sphinx. In fact, Sphinx uses reStructuredText_ (commonly abbreviated as reST) as
@@ -87,7 +71,8 @@ How to start?
 
 If you already have a Sphinx documentation project at hand, generate a JSON
 output with ``make json`` instead of ``make html``, copy the whole output
-directory to your website, place a restdoc plugin on your page and you're done!
+directory to your website, place a restdoc plugin on your page, add a small
+:ref:`routing configuration <configuration-routing>` and you're done!
 
 If you are new to Sphinx, reStructuredText and currently write your
 documentation with one of the common word processors (OpenOffice Writer,
@@ -100,6 +85,25 @@ passionate persons are maintaining tutorials and tips and tricks in
 
    No Problem! Please have a look at extension
    `Sphinx Python Documentation Generator and Viewer <https://typo3.org/extensions/repository/view/sphinx>`_.
+
+
+.. _features:
+
+Features
+^^^^^^^^
+
+- Chapter path is a transparent part of the URL, e.g.
+  ``/documentation/english/General/Introduction/Architecture.html``, with
+  nothing but core routing (no RealURL, no custom enhancer)
+- One plugin, many modes: body, table of contents, master table of contents,
+  breadcrumb, quick navigation, recent chapters, index and references, search
+- Client-side search in the Sphinx search index, without jQuery
+- Source files of the chapters (``_sources``) viewable as plain text
+- Metadata of a chapter (title, ...) available anywhere with ``REST_METADATA``
+- Documentation chapters in the XML sitemap (EXT:seo)
+- Output adjustable with TypoScript and PSR-14 events, ready-to-use static
+  templates for Bootstrap 5
+- Works with TYPO3 v13 and v14
 
 
 .. _screenshots:
