@@ -1,0 +1,6 @@
+# Settings of the plugin that are specific to a page: the plugin itself (content element) overrides them
+plugin.tx_restdoc {
+    path =
+    mode =
+    rootPage =
+}

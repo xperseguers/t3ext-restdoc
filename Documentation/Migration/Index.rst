@@ -46,6 +46,7 @@ the extension.
    - The default document is the lowercase ``index`` (was ``Index``)
    - The static template for Bootstrap 4 is replaced by one for Bootstrap 5:
      select "Sphinx Documentation Viewer: Bootstrap 5.x" instead
+   - Site sets (``causal/restdoc``, ``causal/restdoc-bootstrap5``) are available as an alternative to the static templates
    - jQuery is not needed anymore, the search runs in the browser without it
    - Language labels come from XLIFF files only (no ``_LOCAL_LANG`` override)
 

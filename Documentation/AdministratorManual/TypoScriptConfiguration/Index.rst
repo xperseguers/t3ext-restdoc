@@ -12,9 +12,35 @@
 TypoScript configuration
 ------------------------
 
-In order for this extension to be usable, make sure to include the static
-template that is provided with this extension
-("Sphinx Documentation Viewer: Base").
+Site sets
+^^^^^^^^^
+
+The recommended way to load the TypoScript is to add the site sets of this
+extension as dependencies of your site (Sites > Setup > Dependencies, or
+``dependencies`` in ``config/sites/<identifier>/config.yaml``):
+
+.. code-block:: yaml
+
+   dependencies:
+     - causal/restdoc
+     - causal/restdoc-bootstrap5
+
+``causal/restdoc`` ("Sphinx Documentation Viewer") provides the plugin
+configuration and a few site settings (default document, permanent links,
+sources, ...). ``causal/restdoc-bootstrap5`` is optional and adds the
+Bootstrap 5 rendering.
+
+.. warning::
+
+   A root template (``sys_template``) having "Clear Constants" / "Clear Setup"
+   checked wipes the TypoScript provided by the site sets. Do not clear them,
+   or use the static templates below instead.
+
+Static templates
+^^^^^^^^^^^^^^^^
+
+Alternatively, include the static template that is provided with this
+extension ("Sphinx Documentation Viewer: Base").
 
 .. hint::
 

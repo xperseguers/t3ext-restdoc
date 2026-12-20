@@ -1,0 +1,4 @@
+name: causal/restdoc-bootstrap5
+label: Sphinx Documentation Viewer for Bootstrap 5
+dependencies:
+  - causal/restdoc

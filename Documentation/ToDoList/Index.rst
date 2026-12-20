@@ -28,7 +28,6 @@ a killer feature? You have thought of better user experience? Great!
 Ideas
 -----
 
-- Site Sets (TYPO3 v13+) providing the static templates
 - Excerpts in the search results and a search without JavaScript
 - Support for other FAL drivers
 

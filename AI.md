@@ -733,3 +733,10 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
 ### Deferred
 
 - `ext_emconf.php` deprecation on TYPO3 v14.3 (composer.json `version` / `providesPackages`): intentionally not handled, to be done when v15 support starts.
+
+### Site Sets
+
+- `Configuration/Sets/Restdoc` (`causal/restdoc`: setup + constants defaults + `settings.definitions.yaml` for the `plugin.tx_restdoc.*` globals) and
+  `Configuration/Sets/RestdocBootstrap5` (`causal/restdoc-bootstrap5`, depends on the former). Static templates are kept.
+- Gotcha: a root `sys_template` with `clear=3` wipes the set TypoScript (demo gave "No Content Object definition found at lib.restdoc.breadcrumb").
+  Demo seed uses `clear=0`, the functional test resets it (the testing framework hardcodes 3). Demo site now uses `dependencies` instead of static templates.

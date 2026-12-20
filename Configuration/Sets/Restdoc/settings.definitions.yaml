@@ -1,0 +1,36 @@
+settings:
+  plugin.tx_restdoc.defaultFile:
+    label: 'Default document'
+    description: 'Name of the main document of a directory (without the .fjson extension)'
+    type: string
+    default: index
+  plugin.tx_restdoc.showPermanentLink:
+    label: 'Show permanent links'
+    description: 'Show the permanent links (anchors) of the sections'
+    type: bool
+    default: false
+  plugin.tx_restdoc.documentStructureMaxDocuments:
+    label: 'Maximum documents to process'
+    description: 'Maximum number of documents processed at once when generating the structure of the documentation'
+    type: int
+    default: 50
+  plugin.tx_restdoc.advertiseSphinx:
+    label: 'Advertise Sphinx'
+    description: 'Add a generator meta tag so that Sphinx can be detected (Wappalyzer)'
+    type: bool
+    default: true
+  plugin.tx_restdoc.addHeadPagination:
+    label: 'Add rel="next" and rel="prev"'
+    description: 'Generate the pagination links in the head of the page'
+    type: bool
+    default: true
+  plugin.tx_restdoc.publishSources:
+    label: 'Publish sources'
+    description: 'Make the source files (_sources) of the chapters accessible'
+    type: bool
+    default: true
+  plugin.tx_restdoc.highlightSearchTerms:
+    label: 'Highlight search terms'
+    description: 'Highlight the terms searched for in the chapters (loads a small deferred script)'
+    type: bool
+    default: true

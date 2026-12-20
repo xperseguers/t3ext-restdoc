@@ -1,6 +1,9 @@
 # Site configuration of the demo site (single language, as lionsbase.org). Copied to config/sites/lionsbase/config.yaml
 base: 'https://lionsbase.ddev.site/'
 rootPageId: 1000
+dependencies:
+  - causal/restdoc
+  - causal/restdoc-bootstrap5
 websiteTitle: LionsBase
 languages:
   -
