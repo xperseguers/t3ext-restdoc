@@ -1,0 +1,9 @@
+# Bootstrap 5: no need for the standard stylesheet nor for any useless <div class="tx-restdoc-pi1"> ... </div>
+plugin.tx_restdoc_pi1._CSS_DEFAULT_STYLE >
+plugin.tx_restdoc_pi1.baseWrap.wrap = |
+
+@import 'EXT:restdoc/Configuration/TypoScript/Bootstrap5/tags/*.typoscript'
+@import 'EXT:restdoc/Configuration/TypoScript/Bootstrap5/components/*.typoscript'
+
+# Small stylesheet (permalinks shown on hover only), remove it to bring your own
+page.includeCSS.tx_restdoc_bootstrap5 = EXT:restdoc/Resources/Public/Css/bootstrap5.css

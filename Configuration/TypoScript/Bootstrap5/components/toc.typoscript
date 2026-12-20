@@ -1,0 +1,36 @@
+# Table of contents (mode TOC, also "previous" and "next" topics) as navigation
+#
+# Menu entries are virtual pages (uid 0) so typolink cannot apply "ATagParams":
+# the link classes are added by replacing the opening <a> tag instead.
+plugin.tx_restdoc_pi1.setup.TOC.renderObj {
+    10.1 >
+    10.1 = TMENU
+    10.1 {
+        wrap = <ul class="nav flex-column"> | </ul>
+        noBlur = 1
+        NO {
+            wrapItemAndSub = <li class="nav-item"> | </li>
+            allStdWrap.replacement.10 {
+                search = <a href
+                replace = <a class="nav-link px-0" href
+            }
+        }
+        CUR = 1
+        CUR {
+            wrapItemAndSub = <li class="nav-item"> | </li>
+            allStdWrap.replacement.10 {
+                search = <a href
+                replace = <a class="nav-link px-0 active fw-bold" aria-current="page" href
+            }
+        }
+    }
+    10.2 >
+    10.2 < .10.1
+    10.2.wrap = <ul class="nav flex-column ms-3"> | </ul>
+
+    20.1 < .10.1
+    30.1 < .10.1
+    20.stdWrap.preCObject.wrap = <h3 class="h6 mt-3"> | </h3>
+    30.stdWrap.preCObject.wrap = <h3 class="h6 mt-3"> | </h3>
+    10.stdWrap.preCObject.wrap = <h2 class="h5"> | </h2>
+}

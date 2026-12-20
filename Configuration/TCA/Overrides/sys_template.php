@@ -11,6 +11,6 @@ defined('TYPO3') || die();
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addStaticFile(
     'restdoc',
-    'Configuration/TypoScript/Bootstrap4/',
-    'Sphinx Documentation Viewer: Bootstrap 4.x'
+    'Configuration/TypoScript/Bootstrap5/',
+    'Sphinx Documentation Viewer: Bootstrap 5.x'
 );

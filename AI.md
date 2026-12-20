@@ -146,7 +146,7 @@ Declared: `typo3/cms-core ^13 || ^14`, PHP `>=8.2 <=8.6`, version `3.0.0-dev`. L
 | `Classes/Routing/Enhancer/RestdocPluginEnhancer.php` | Custom enhancer `RestdocPlugin` (`/{doc}`, `.+`) | Calls `->execute()->fetchAll()` (DBAL 4: removed), queries `list_type='restdoc_pi1'` (obsolete), bypasses parent constructor, `trigger_error` auto-config. See §4 — probably replaceable by core |
 | `Classes/ContentObject/RestMetadataContentObject.php` | `REST_METADATA` cObj | registered through the **removed** `SC_OPTIONS[tslib/class.tslib_content.php][cObjTypeAndClass]` hook; v13 uses a DI tag `frontend.contentobject` (`identifier: REST_METADATA`) **[verified in cms-frontend Services.yaml]** |
 | `Classes/Hooks/TableOfContents.php` | `renderHook` filling table `tx_restdoc_toc` (for a sitemap) | **Not registered anywhere** (the `dd_googlesitemap` integration was dropped); uses `$GLOBALS['ACCESS_TIME']`, `fetchAll()` |
-| `Configuration/TypoScript/**` | Static templates (Base, Bootstrap4), `modes/*.typoscript` (renderObj per mode), constants | `userFunc = Causal\Restdoc\Controller\Pi1\Pi1Controller->…` points to a **class that no longer exists** (`…\Controller\Pi1\…` vs `…\Controller\…`); uses `HMENU special=userfunction` + `TMENU` |
+| `Configuration/TypoScript/**` | Static templates (Base, Bootstrap5), `modes/*.typoscript` (renderObj per mode), constants | `userFunc = Causal\Restdoc\Controller\Pi1\Pi1Controller->…` points to a **class that no longer exists** (`…\Controller\Pi1\…` vs `…\Controller\…`); uses `HMENU special=userfunction` + `TMENU` |
 | `Configuration/FlexForms/flexform_pi1.xml` + `_v12.xml` | Plugin options `path`, `mode`, `rootPage` | Two copies; LLL refs point to `locallang_db.xml` but only `.xlf` files exist; TCA/FlexForm registration still `list_type` based |
 | `Configuration/TCA/Overrides/tt_content.php` | `registerPlugin` + `subtypes_*` + `addPiFlexFormValue` | List-type era; `subtypes_*`/`addPiFlexFormValue` are obsolete for CType |
 | `ext_localconf.php` | `configurePlugin('Pi1', [Pi1Controller=>'main'])`, page TSconfig wizard (list_type), cObj hook, `routing.enhancers.RestdocPlugin` | plugin type not set to CType; cObj hook dead |
@@ -716,3 +716,10 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
 ### Backend preview
 
 - `Preview\PluginPreviewRenderer` (set as `previewRenderer` of the CType): mode, documentation path (red badge when it cannot be resolved), page of the documentation for SEARCH/REFERENCES. Reads the raw FlexForm on v13 and v14 (`getRow()` on v14).
+
+### Bootstrap 5
+
+- Static template `Configuration/TypoScript/Bootstrap4/` replaced by `Bootstrap5/` (tags: dl, table, image; components: alert, breadcrumb, TOC as `nav`, quick navigation as `pagination`),
+  plus `Resources/Public/Css/bootstrap5.css` (permalink `headerlink` visible on hover only). Existing installations must re-select the static template.
+- Gotcha: menu entries are virtual pages (uid 0), typolink cannot be built, so TMENU `ATagParams` is ignored; link classes are injected with `allStdWrap.replacement`.
+- Demo site (`Build/dev-site`) now uses Bootstrap 5.3 (CDN) with a navbar/grid template.

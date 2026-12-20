@@ -24,7 +24,8 @@ plugin.tx_restdoc_pi1.setup.BODY.stdWrap {
             useRegExp = 1
         }
         1010 {
-            search = #<p class="first admonition-title">(.*)</p>#
+            # Sphinx >= 2 outputs <p class="admonition-title">, older versions <p class="first admonition-title">
+            search = #<p class="(?:first )?admonition-title">(.*?)</p>#
             replace = <h4 class="alert-heading">$1</h4>
             useRegExp = 1
         }

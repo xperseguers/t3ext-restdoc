@@ -6,6 +6,8 @@ plugin.tx_restdoc_pi1.setup {
         wrap = <p class="text-center"> | </p>
         wrap.if {
             value.field = class
+            # Not null (replacement below)
+            value.ifEmpty = none
             value.replacement {
                 10 {
                     search.char = 32

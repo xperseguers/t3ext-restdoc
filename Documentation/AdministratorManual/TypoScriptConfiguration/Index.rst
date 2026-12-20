@@ -18,8 +18,12 @@ template that is provided with this extension
 
 .. hint::
 
-   If you are using Bootstrap 4, you are likely to want to include the
-   additional Bootstrap static template we provide.
+   If you are using Bootstrap 5, you are likely to want to include the
+   additional static template "Sphinx Documentation Viewer: Bootstrap 5.x"
+   we provide. It renders the table of contents and the quick navigation as
+   Bootstrap navigation/pagination components, admonitions as alerts, and
+   brings a small stylesheet showing the permalink anchors (``headerlink``)
+   on hover only. This template replaces the former Bootstrap 4 one.
 
 The TypoScript configuration should be generic enough to let you fine tune the
 rendering process to fit your needs. As an example, for a project I changed the

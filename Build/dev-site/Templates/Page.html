@@ -1,20 +1,32 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<header>
+<nav class="navbar navbar-expand bg-body-tertiary border-bottom">
+    <div class="container">
+        <span class="navbar-brand">LionsBase</span>
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><f:link.page pageUid="1003" class="nav-link">English</f:link.page></li>
+            <li class="nav-item"><f:link.page pageUid="1004" class="nav-link">Français</f:link.page></li>
+            <li class="nav-item"><f:link.page pageUid="1005" class="nav-link">Search</f:link.page></li>
+            <li class="nav-item"><f:link.page pageUid="1006" class="nav-link">Recherche</f:link.page></li>
+        </ul>
+    </div>
+</nav>
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center">
+        <f:cObject typoscriptObjectPath="lib.restdoc.breadcrumb" />
+    </div>
     <f:cObject typoscriptObjectPath="lib.restdoc.quickNavigation" />
-    <f:cObject typoscriptObjectPath="lib.restdoc.breadcrumb" />
-    <p><f:link.page pageUid="1005">Search</f:link.page> | <f:link.page pageUid="1006">Recherche</f:link.page></p>
-</header>
-<div style="display: flex; gap: 2em">
-    <aside style="flex: 0 0 18em">
-        <f:cObject typoscriptObjectPath="lib.restdoc.toc" />
-        <h2>Recent</h2>
-        <f:cObject typoscriptObjectPath="lib.restdoc.recent" />
-    </aside>
-    <main style="flex: 1">
-        <f:cObject typoscriptObjectPath="lib.content" />
-    </main>
+    <div class="row">
+        <aside class="col-lg-3 mb-4">
+            <f:cObject typoscriptObjectPath="lib.restdoc.toc" />
+            <h2 class="h5 mt-4">Recent</h2>
+            <f:cObject typoscriptObjectPath="lib.restdoc.recent" />
+        </aside>
+        <main class="col-lg-9">
+            <f:cObject typoscriptObjectPath="lib.content" />
+        </main>
+    </div>
+    <footer>
+        <f:cObject typoscriptObjectPath="lib.restdoc.footer" />
+    </footer>
 </div>
-<footer>
-    <f:cObject typoscriptObjectPath="lib.restdoc.footer" />
-</footer>
 </html>

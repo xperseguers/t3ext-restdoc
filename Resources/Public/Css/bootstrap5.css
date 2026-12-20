@@ -1,0 +1,22 @@
+/* Sphinx documentation viewer: complements Bootstrap 5.x */
+
+/* Permalink anchors are only shown when hovering (or focusing) the heading */
+.tx-restdoc-pi1 a.headerlink,
+main a.headerlink {
+    margin-left: .25rem;
+    text-decoration: none;
+    visibility: hidden;
+}
+
+.tx-restdoc-pi1 :is(h1, h2, h3, h4, h5, h6, dt, caption, .caption-text):hover > a.headerlink,
+.tx-restdoc-pi1 a.headerlink:focus,
+main :is(h1, h2, h3, h4, h5, h6, dt, caption, .caption-text):hover > a.headerlink,
+main a.headerlink:focus {
+    visibility: visible;
+}
+
+/* Highlighted search terms */
+.tx-restdoc-pi1 mark,
+main mark {
+    padding: 0 .1em;
+}

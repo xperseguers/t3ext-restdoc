@@ -24,6 +24,6 @@ INSERT INTO tt_content (uid, pid, sorting, colPos, sys_language_uid, CType, head
 (1003, 1006, 256, 0, 0, 'restdoc_pi1', 'Recherche dans la documentation française', 0, '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><T3FlexForms><data><sheet index="sDEF"><language index="lDEF"><field index="path"><value index="vDEF">fileadmin/_rest/lionsbase/fr/</value></field><field index="mode"><value index="vDEF">SEARCH</value></field><field index="rootPage"><value index="vDEF">1004</value></field></language></sheet></data></T3FlexForms>', UNIX_TIMESTAMP(), UNIX_TIMESTAMP());
 
 INSERT INTO sys_template (uid, pid, sorting, title, root, clear, include_static_file, constants, config, crdate, tstamp) VALUES
-(1000, 1000, 256, 'LionsBase demo', 1, 3, 'EXT:restdoc/Configuration/TypoScript/', '@import ''EXT:restdoc/Build/dev-site/constants.typoscript''', '@import ''EXT:restdoc/Build/dev-site/setup.typoscript''', UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
+(1000, 1000, 256, 'LionsBase demo', 1, 3, 'EXT:restdoc/Configuration/TypoScript/,EXT:restdoc/Configuration/TypoScript/Bootstrap5/', '@import ''EXT:restdoc/Build/dev-site/constants.typoscript''', '@import ''EXT:restdoc/Build/dev-site/setup.typoscript''', UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
 (1001, 1004, 256, '+Documentation française', 0, 0, '', 'plugin.tx_restdoc.path = fileadmin/_rest/lionsbase/fr/', '', UNIX_TIMESTAMP(), UNIX_TIMESTAMP()),
 (1002, 1006, 256, '+search', 0, 0, '', 'plugin.tx_restdoc.path = fileadmin/_rest/lionsbase/fr/', '', UNIX_TIMESTAMP(), UNIX_TIMESTAMP());

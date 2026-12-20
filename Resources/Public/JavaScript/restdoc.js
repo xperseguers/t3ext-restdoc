@@ -203,7 +203,7 @@
 
         if (window.location.hash.indexOf(HIGHLIGHT_PREFIX) === 0) {
             var words = tokenize(decodeURIComponent(window.location.hash.substring(HIGHLIGHT_PREFIX.length)));
-            var container = document.querySelector('.tx-restdoc-pi1');
+            var container = document.querySelector('.tx-restdoc-pi1, main') || document.body;
             if (words.length > 0 && container) {
                 highlight(container, words);
             }
