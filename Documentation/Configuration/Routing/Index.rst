@@ -11,13 +11,6 @@
 Routing
 -------
 
-.. only:: html
-
-   .. contents::
-      :local:
-      :depth: 2
-
-
 The chapters of a documentation are not TYPO3 pages, yet their URLs should look like
 genuine subpages, e.g.:
 

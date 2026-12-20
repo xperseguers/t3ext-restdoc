@@ -4,7 +4,6 @@
 .. -*- coding: utf-8 -*- with BOM.
 
 .. include:: ../Includes.txt
-.. include:: Images.txt
 
 
 .. _introduction:
@@ -104,11 +103,3 @@ Features
 - Output adjustable with TypoScript and PSR-14 events, ready-to-use static
   templates for Bootstrap 5
 - Works with TYPO3 v13 and v14
-
-
-.. _screenshots:
-
-Screenshots
------------
-
-|plugin_options|

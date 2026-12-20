@@ -11,13 +11,6 @@
 plugin.tx_restdoc_pi1
 ---------------------
 
-.. only:: html
-
-   .. contents::
-      :local:
-      :depth: 1
-
-
 Properties
 ^^^^^^^^^^
 
@@ -38,16 +31,6 @@ Properties
    highlightSearchTerms_                                 :ref:`t3tsref:data-type-boolean`                                      yes                     1
    baseWrap_                                             :ref:`t3tsref:stdwrap`                                                yes                     *empty*
    ===================================================== ===================================================================== ======================= ==================
-
-
-Property details
-^^^^^^^^^^^^^^^^
-
-.. only:: html
-
-   .. contents::
-      :local:
-      :depth: 1
 
 
 Constants

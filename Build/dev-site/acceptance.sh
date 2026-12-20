@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks the acceptance URLs of the demo site (see AI.md §6). Usage: acceptance.sh [base-url]
+# Checks the acceptance URLs of the demo site. Usage: acceptance.sh [base-url]
 BASE=${1:-https://lionsbase.ddev.site}
 fail=0
 check() {

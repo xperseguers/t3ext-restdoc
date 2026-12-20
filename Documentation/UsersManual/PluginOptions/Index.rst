@@ -4,7 +4,6 @@
 .. -*- coding: utf-8 -*- with BOM.
 
 .. include:: ../../Includes.txt
-.. include:: Images.txt
 
 
 Plugin options
@@ -42,8 +41,6 @@ SEARCH
 The plugin is a dedicated content type ("Sphinx Documentation Viewer") of the
 "Plugins" tab of the new content element wizard. All modes of a page normally
 share the very same documentation root (``path``).
-
-|plugin_options|
 
 .. tip::
 

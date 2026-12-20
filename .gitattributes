@@ -1,7 +1,6 @@
 * text=auto
 
 /.* export-ignore
-/AI.md export-ignore
 /Build export-ignore
 /Tests export-ignore
 /phpstan.dist.neon export-ignore

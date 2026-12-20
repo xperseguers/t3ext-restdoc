@@ -4,7 +4,6 @@
 .. -*- coding: utf-8 -*- with BOM.
 
 .. include:: ../Includes.txt
-.. include:: Images.txt
 
 
 .. _to-do-list:
@@ -14,10 +13,6 @@ To-Do list
 
 This project evolves and matures as new use cases pop up. You would like to see
 a killer feature? You have thought of better user experience? Great!
-
-.. only:: html
-
-   |finger|
 
 .. note::
 

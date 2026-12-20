@@ -19,7 +19,13 @@ For more details,
 =======  ======================================================
 Version  Changes
 =======  ======================================================
-3.0.0    Nearly complete rewrite, compatibility with TYPO3 v13 and v14. Bootstrap 4 static template replaced by a Bootstrap 5 one, site sets
+3.0.0    - Nearly complete rewrite
+         - Compatibility with TYPO3 v13 and v14
+         - Dedicated content type instead of a general plugin (with upgrade wizard)
+         - Transparent chapter paths in URLs with core routing only
+         - Hooks replaced by PSR-14 events
+         - Search in the browser, without jQuery
+         - Static template for Bootstrap 5 (replaces Bootstrap 4) and site sets
 2.1.0    Compatibility with TYPO3 v9 to v11
 2.0.0    Compatibility with TYPO3 v8 to v11
 1.7.x    Post-processing of content with `SphinxJson`

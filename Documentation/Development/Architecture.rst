@@ -11,13 +11,6 @@
 Architecture
 ============
 
-.. only:: html
-
-   .. contents::
-      :local:
-      :depth: 2
-
-
 Request flow
 ------------
 

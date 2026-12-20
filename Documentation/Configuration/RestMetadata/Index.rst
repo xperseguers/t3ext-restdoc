@@ -11,13 +11,6 @@
 REST_METADATA
 -------------
 
-.. only:: html
-
-   .. contents::
-      :local:
-      :depth: 1
-
-
 Properties
 ^^^^^^^^^^
 
@@ -33,13 +26,6 @@ Properties
 
 Property details
 ^^^^^^^^^^^^^^^^
-
-.. only:: html
-
-   .. contents::
-      :local:
-      :depth: 1
-
 
 .. _ts-rest-metadata-path:
 
