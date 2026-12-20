@@ -59,6 +59,18 @@
         <source>Search form</source>
         <target state="final">Modulo di ricerca</target>
       </trans-unit>
+      <trans-unit id="preview.mode.empty">
+        <source>No mode selected</source>
+        <target state="needs-translation">No mode selected</target>
+      </trans-unit>
+      <trans-unit id="preview.path.empty">
+        <source>No documentation configured</source>
+        <target state="needs-translation">No documentation configured</target>
+      </trans-unit>
+      <trans-unit id="preview.rootPage.empty">
+        <source>Current page</source>
+        <target state="needs-translation">Current page</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
