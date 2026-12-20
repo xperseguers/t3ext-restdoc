@@ -1,0 +1,30 @@
+# Site configuration of the demo site (single language, as lionsbase.org). Copied to config/sites/lionsbase/config.yaml
+base: 'https://lionsbase.ddev.site/'
+rootPageId: 1000
+websiteTitle: LionsBase
+languages:
+  -
+    title: English
+    enabled: true
+    languageId: 0
+    base: /
+    locale: en_US.UTF-8
+    navigationTitle: English
+    flag: us
+routeEnhancers:
+  PageTypeSuffix:
+    type: PageType
+    default: .html
+    index: index
+    map:
+      .html: 0
+  Restdoc:
+    type: Plugin
+    namespace: tx_restdoc_pi1
+    # Pages showing a documentation: English and French
+    limitToPages: [1003, 1004]
+    routePath: '/{doc}'
+    requirements:
+      doc: '.+'
+    static:
+      doc: true

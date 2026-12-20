@@ -1,0 +1,8 @@
+# Constants of the demo site, ported from the production sys_template rows "+Documentation" (#24) and "+English Documentation" (#21)
+plugin.tx_restdoc.path = fileadmin/_rest/lionsbase/en/
+plugin.tx_restdoc.showPermanentLink = 1
+plugin.tx_restdoc.publishSources = 1
+
+# UIDs of the pages showing the documentation, per language (see seed.sql)
+page.restdoc.lionsbase.english = 1003
+page.restdoc.lionsbase.french = 1004

@@ -631,3 +631,10 @@ Done:
   `{$plugin.tx_restdoc.*}`).
 * Left for later: `_sources/…` URLs (step 13: currently treated as a chapter), obfuscation of `mailto:` (returned as is),
   `highlight` query parameter of the search results (would get a `cHash`, step 13), language-sibling links (step 12).
+
+### Step 11 – demo site (`Build/dev-site/`)
+
+`Build/dev-site/install.sh` seeds a single-language site on `https://lionsbase.ddev.site` (needs `ddev config --additional-hostnames=lionsbase`;
+note DDEV yields `lionsbase.ddev.site`, not `lionsbase.<project>.ddev.site`): page tree 1000–1006 derived from production, CType `restdoc_pi1`
+elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a site configuration with `PageTypeSuffix` + `Restdoc` enhancers.
+`acceptance.sh` checks the URLs. Menus, search and language switcher are placeholders until steps 12–13.
