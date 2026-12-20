@@ -19,6 +19,7 @@ namespace Causal\Restdoc\Tests\Functional\Sitemap;
 
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Configuration\SiteWriter;
+use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -72,7 +73,9 @@ class RestdocXmlSitemapDataProviderTest extends FunctionalTestCase
     #[Test]
     public function chaptersAreListedWithTransparentUrls(): void
     {
-        $response = $this->executeFrontendSubRequest(new InternalRequest('http://localhost/sitemap.xml?tx_seo%5Bsitemap%5D=restdoc'));
+        // The name of the parameter changed in TYPO3 v14
+        $parameter = (new Typo3Version())->getMajorVersion() >= 14 ? 'tx_seo%5Bsitemap%5D' : 'sitemap';
+        $response = $this->executeFrontendSubRequest(new InternalRequest('http://localhost/sitemap.xml?' . $parameter . '=restdoc'));
 
         self::assertSame(200, $response->getStatusCode(), strip_tags((string)$response->getBody()));
         $body = (string)$response->getBody();
