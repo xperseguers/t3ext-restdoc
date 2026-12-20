@@ -23,7 +23,7 @@ a killer feature? You have thought of better user experience? Great!
 Ideas
 -----
 
-- Excerpts in the search results and a search without JavaScript
+- A search without JavaScript
 - Support for other FAL drivers
 
 

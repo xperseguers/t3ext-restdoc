@@ -60,5 +60,5 @@ A search form may be generated with option (SEARCH).
 .. note::
 
    The search runs in the browser, on the file ``searchindex.json`` built by Sphinx. No jQuery
-   is needed. Search results link to the chapters (on the page given by ``rootPage``, if the
+   is needed. Search results show an excerpt of the chapters (read from the ``.fjson`` files next to the search index) and link to the chapters (on the page given by ``rootPage``, if the
    search form is on another page) and the terms are highlighted in the chapter.

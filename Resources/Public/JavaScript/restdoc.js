@@ -7,6 +7,7 @@
  *   <div class="tx-restdoc-pi1 restdoc-search" data-restdoc-index="/fileadmin/.../searchindex.json"
  *        data-restdoc-url="/.../RESTDOCCHAPTER.html" data-restdoc-url-root="/....html"> ... </div>
  *
+ * Each result gets an excerpt of the chapter, fetched from the "<docname>.fjson" file next to the search index.
  * The query is stored in the fragment ("#q=...") of the search page. Search results link to "<chapter>#restdoc-highlight=<terms>", the fragment never reaches the server (thus no cHash).
  */
 (function (root) {
@@ -89,6 +90,82 @@
         return {words: words, results: results};
     }
 
+    var EXCERPT_BEFORE = 50;
+    var EXCERPT_LENGTH = 160;
+    var ENTITIES = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' '};
+
+    function plainText(html) {
+        return (html || '')
+            .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+            .replace(/<a [^>]*class="headerlink"[^>]*>[\s\S]*?<\/a>/gi, ' ')
+            .replace(/<[^>]*>/g, ' ')
+            .replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, function (match, dec, hex, name) {
+                if (dec || hex) {
+                    return String.fromCodePoint(parseInt(dec || hex, dec ? 10 : 16));
+                }
+                return ENTITIES[name.toLowerCase()] !== undefined ? ENTITIES[name.toLowerCase()] : match;
+            })
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    /**
+     * Index terms are stemmed, so when no query word is found as such, the same words with their last letters cut
+     * are tried too.
+     *
+     * @param {string} html body of a chapter
+     * @param {string[]} words query words
+     * @returns {string} text around the first occurrence of a word (or the beginning of the chapter)
+     */
+    function excerpt(html, words) {
+        // The title of the chapter is already the text of the link
+        var text = plainText((html || '').replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, ' '));
+        var start = 0;
+        var candidates = [words, words.map(function (word) {
+            return word.length > 5 ? word.slice(0, word.length - 2) : word;
+        })];
+        for (var i = 0; i < candidates.length; i++) {
+            var pattern = new RegExp('(?:^|[^\\p{L}\\p{N}_])(?:' + candidates[i].map(function (word) {
+                return word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }).join('|') + ')', 'iu');
+            var match = pattern.exec(text);
+            if (match) {
+                start = Math.max(0, match.index - EXCERPT_BEFORE);
+                break;
+            }
+        }
+        if (start > 0) {
+            // Do not start in the middle of a word
+            var space = text.indexOf(' ', start);
+            start = space === -1 || space > start + EXCERPT_BEFORE ? start : space + 1;
+        }
+        var end = Math.min(text.length, start + EXCERPT_LENGTH);
+        if (end < text.length) {
+            var lastSpace = text.lastIndexOf(' ', end);
+            end = lastSpace > start ? lastSpace : end;
+        }
+        return (start > 0 ? '… ' : '') + text.substring(start, end) + (end < text.length ? ' …' : '');
+    }
+
+    /**
+     * Appends the text to the element, with the query words in <mark>.
+     */
+    function appendMarked(element, text, words) {
+        var pattern = new RegExp('(' + words.map(function (word) {
+            return word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }).join('|') + ')', 'giu');
+        text.split(pattern).forEach(function (part, i) {
+            if (i % 2 === 1) {
+                var mark = document.createElement('mark');
+                mark.className = 'restdoc-highlight';
+                mark.textContent = part;
+                element.appendChild(mark);
+            } else if (part !== '') {
+                element.appendChild(document.createTextNode(part));
+            }
+        });
+    }
+
     function chapterUrl(container, docname) {
         var rootDocument = container.getAttribute('data-restdoc-root-document') || 'index';
         if (docname.toLowerCase() === rootDocument.toLowerCase()) {
@@ -119,6 +196,45 @@
             return indexPromise;
         }
 
+        /**
+         * Fetches the chapters (<docname>.fjson, next to the search index) of the results as they get visible and
+         * shows an excerpt. A chapter that cannot be fetched simply gets no excerpt.
+         */
+        function loadExcerpts(list, words) {
+            var base = container.getAttribute('data-restdoc-index').replace(/[^\/]*$/, '');
+            var show = function (item) {
+                fetch(base + item.getAttribute('data-restdoc-docname') + '.fjson', {credentials: 'same-origin'}).then(function (response) {
+                    return response.ok ? response.json() : Promise.reject(new Error(response.statusText));
+                }).then(function (chapter) {
+                    var text = excerpt(chapter.body, words);
+                    if (text !== '') {
+                        var paragraph = document.createElement('p');
+                        paragraph.className = 'restdoc-search-excerpt';
+                        appendMarked(paragraph, text, words);
+                        item.appendChild(paragraph);
+                    }
+                }).catch(function () {
+                    // No excerpt
+                });
+            };
+            var items = Array.prototype.slice.call(list.children);
+            if (!('IntersectionObserver' in window)) {
+                items.slice(0, 10).forEach(show);
+                return;
+            }
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        observer.unobserve(entry.target);
+                        show(entry.target);
+                    }
+                });
+            }, {rootMargin: '200px'});
+            items.forEach(function (item) {
+                observer.observe(item);
+            });
+        }
+
         function run(query) {
             output.textContent = '';
             if (tokenize(query).length === 0) {
@@ -135,9 +251,11 @@
                     link.href = chapterUrl(container, result.docname) + HIGHLIGHT_PREFIX + encodeURIComponent(found.words.join(' '));
                     link.textContent = result.title;
                     item.appendChild(link);
+                    item.setAttribute('data-restdoc-docname', result.docname);
                     list.appendChild(item);
                 });
                 output.appendChild(list);
+                loadExcerpts(list, found.words);
                 status.textContent = found.results.length === 0
                     ? message('no-results')
                     : message('results').replace('%d', String(found.results.length));
@@ -212,7 +330,7 @@
     }
 
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = {search: search, tokenize: tokenize};
+        module.exports = {search: search, tokenize: tokenize, excerpt: excerpt};
     } else {
         root.RestdocSearch = {search: search};
         if (document.readyState === 'loading') {

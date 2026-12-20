@@ -20,3 +20,19 @@ main a.headerlink:focus {
 main mark {
     padding: 0 .1em;
 }
+
+/* Search results: excerpt of the chapter */
+.restdoc-search-results ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.restdoc-search-results li {
+    margin-bottom: 1rem;
+}
+
+.restdoc-search-excerpt {
+    margin: .125rem 0 0;
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .875rem;
+}

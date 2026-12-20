@@ -24,7 +24,7 @@ Version  Changes
          - Dedicated content type instead of a general plugin (with upgrade wizard)
          - Transparent chapter paths in URLs with core routing only
          - Hooks replaced by PSR-14 events
-         - Search in the browser, without jQuery
+         - Search in the browser, without jQuery, with excerpts
          - Static template for Bootstrap 5 (replaces Bootstrap 4) and site sets
 2.1.0    Compatibility with TYPO3 v9 to v11
 2.0.0    Compatibility with TYPO3 v8 to v11

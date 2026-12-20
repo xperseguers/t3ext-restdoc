@@ -15,8 +15,10 @@ Known problems
   directory or a folder of a FAL storage using the "Local" driver. Other
   (remote) storages are not supported.
 
-- The search needs JavaScript and shows no excerpts of the chapters, only their
-  titles.
+- The search needs JavaScript. The excerpts of the results are read from the
+  JSON files of the chapters, which must therefore be accessible from the web
+  (otherwise only the titles are shown); as the index contains stemmed terms,
+  the excerpt may not show the very word that was searched for.
 
 - Chapters of a documentation that do not exist anymore after an update
   answer with a 404, there is no automatic redirection to a new location.
