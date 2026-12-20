@@ -566,3 +566,50 @@ Known issues surfaced, not fixed yet (backlog):
 * `RestMetadataContentObjectTest` is *incomplete* (kept as specification) until `REST_METADATA` is ported (step 15); the
   functional CI job therefore only proves that the extension boots on TYPO3.
 * `composer.json` still requires `typo3/cms-extbase` only because the code still uses it (drop at step 6).
+
+### 2026-12-20 — P1 first slice on `feature/ctype-plugin` (steps 6, 7 and the routing spike of step 8)
+
+Done:
+* **No more Extbase**: `Classes/Controller/Pi1Controller.php` and `Classes/Hooks/TableOfContents.php` removed (their logic
+  — menus, quick navigation, references, search form, `getLink()` — remains available in git history, e.g.
+  `git show 60ac6f3:Classes/Controller/Pi1Controller.php`, and will be ported to services in steps 9–14).
+  `typo3/cms-extbase` can be dropped from `composer.json` once nothing needs it (not done yet).
+* **Entry point** `Classes/Plugin/Pi1.php` (`plugin.tx_restdoc_pi1 = USER`, `userFunc = …Plugin\Pi1->main`, public service,
+  `#[AsAllowedCallable]` — **mandatory in v14**); content element `tt_content.restdoc_pi1 =< plugin.tx_restdoc_pi1`.
+  Modes ported so far: `BODY` (images/tags still rendered through the TypoScript `setup.BODY.*`), `TITLE`, `FILENAME`.
+  Others return an empty string (steps 12–14). `baseWrap` still honoured.
+* **CType registration** (`Configuration/TCA/Overrides/tt_content.php`): `addPlugin()` has **different signatures in v13
+  (`$item, 'CType', 'restdoc'`) and v14 (`$item, $flexForm`)** → version switch. v13 builds the New Content Element wizard
+  from the CType items (verified), so `page.tsconfig` was deleted. `list_type` **does not exist any more in v14**, which
+  makes the upgrade wizard (step 16) mandatory for existing installations.
+* **FlexForm**: single `Configuration/FlexForms/Pi1.xml`, `.xlf` labels, `path` is now `type=link` (`allowedTypes` folder,
+  `required`), `rootPage` plain `group`. No more on-the-fly migration deprecations.
+* **Services**: `Configuration\PluginSettings` (TypoScript + FlexForm overlay, `STDWRAP_KEYS`),
+  `Resource\DocumentRootResolver` (plain relative path, `t3://folder`, `file:UID:/…`; Local driver only; realpath jail into
+  the public path), `Routing\ChapterNormalizer` (legacy `|`/`\` separators, `.html`, trailing/duplicate slashes, explicit root
+  document → non-canonical flag for the 301 of step 11b; rejects `..`, `.`, NUL and control characters),
+  `Rendering\BodyRenderer`. `SphinxJson` no longer knows about FAL storages (images are now public-path relative).
+* A missing/invalid chapter now answers **404** (`ErrorController` + `PropagateResponseException`) instead of 200 + error text.
+  The old "fall back to the root document when a chapter is missing" behaviour is gone on purpose.
+* **Routing spike (step 8) = success on TYPO3 14.3**: *pure core configuration*, no custom enhancer, serves
+  `/General/Introduction/Architecture.html` (and 404s on unknown chapters and `../` traversal) in a functional frontend test:
+
+  ```yaml
+  routeEnhancers:
+    PageTypeSuffix: { type: PageType, default: '.html', index: '', map: { '.html': 0 } }
+    Restdoc:
+      type: Plugin
+      namespace: tx_restdoc_pi1
+      routePath: '/{doc}'
+      limitToPages: [1]
+      requirements: { doc: '.+' }
+      static: { doc: true }
+  ```
+  Consequence: `Classes/Routing/Enhancer/RestdocPluginEnhancer.php` is probably unnecessary; remaining routing work
+  is URL *generation* (step 9), auto-discovery of `limitToPages` (optional), `index`/legacy redirects (11b) and the page-slug
+  collision test with the real Search page. Still to check on **v13** via CI (the run of the matrix decides).
+* **Gotcha found**: the default constant `plugin.tx_restdoc.defaultFile = Index` is wrong for the root document of the
+  lionsbase build (`index.fjson`); production sets `index` explicitly. Decide the default (steps 9–10).
+* Tests: 58 unit tests + functional frontend tests (`Tests/Functional/Plugin/Pi1Test`: CType registered, root document,
+  chapter through routing, 404, traversal). PHPStan baseline down from 74 to 6 errors.
+* `README.md` added (with the Crowdin badge).
