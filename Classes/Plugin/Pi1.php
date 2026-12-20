@@ -35,10 +35,14 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
+use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Page\AssetCollector;
 use TYPO3\CMS\Core\Page\PageRenderer;
+use TYPO3\CMS\Core\Routing\PageArguments;
 use TYPO3\CMS\Core\Service\FlexFormService;
+use TYPO3\CMS\Core\Site\Entity\Site;
+use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 use TYPO3\CMS\Frontend\Controller\ErrorController;
@@ -216,7 +220,38 @@ class Pi1
             $this->throwNotFound($request, 'The requested documentation chapter does not exist.');
         }
 
+        if (!$chapter->isCanonical) {
+            // Legacy URL (separators "|" or "\", explicit root document, ".html", trailing slash, ...)
+            $this->redirectToCanonicalUrl($request, $settings, $chapter->chapter);
+        }
+
         return $reader;
+    }
+
+    /**
+     * @return never
+     */
+    private function redirectToCanonicalUrl(ServerRequestInterface $request, PluginSettings $settings, string $chapter): never
+    {
+        /** @var Site $site */
+        $site = $request->getAttribute('site');
+        /** @var SiteLanguage $language */
+        $language = $request->getAttribute('language', $site->getDefaultLanguage());
+        $routing = $request->getAttribute('routing');
+
+        // Keep the other parameters, if any (the chapter and the technical ones are part of the URL itself)
+        $query = array_diff_key($request->getQueryParams(), array_flip(['tx_restdoc_pi1', 'id', 'type', 'cHash']));
+
+        $url = $this->urlBuilder->buildForChapter(
+            $site,
+            $language,
+            $routing instanceof PageArguments ? $routing->getPageId() : 0,
+            $chapter,
+            $settings->defaultFile,
+            $query
+        );
+
+        throw new PropagateResponseException(new RedirectResponse($url, 301), 1766241102);
     }
 
     /**

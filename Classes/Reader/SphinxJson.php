@@ -288,7 +288,7 @@ class SphinxJson
             throw new \RuntimeException('Invalid callback for tags: ' . $callableName, 1616417936);
         }
 
-        $body = $this->data['body'];
+        $body = (string)($this->data['body'] ?? '');
         if (!$this->keepPermanentLinks) {
             // Remove permanent links in body
             $body = preg_replace('#<a class="headerlink" [^>]+>[^<]+</a>#', '', $body);
@@ -319,7 +319,7 @@ class SphinxJson
     {
         $this->enforceIsLoaded();
 
-        return $this->data['title'];
+        return (string)($this->data['title'] ?? '');
     }
 
     /**
@@ -380,7 +380,7 @@ class SphinxJson
     {
         $this->enforceIsLoaded();
 
-        $parents = $this->data['parents'];
+        $parents = $this->data['parents'] ?? [];
 
         if ($includeRoot && $this->getDocument() !== $this->getDefaultFile() . '/') {
             static $rootDocument;
@@ -537,7 +537,7 @@ class SphinxJson
         }
 
         // Replace links in table of contents
-        $toc = $this->replaceLinks($this->data['toc'], $callbackLinks);
+        $toc = $this->replaceLinks(($this->data['toc'] ?? ''), $callbackLinks);
         // Remove empty sublevels
         $toc = preg_replace('#<ul>\s*</ul>#', '', $toc);
         // Fix TOC to make it XML compliant
