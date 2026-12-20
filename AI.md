@@ -705,3 +705,10 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
   Administrator/Users manuals corrected (no table, no jQuery, routing).
 - `RestdocPluginEnhancer` and `ext_localconf.php` removed (nothing left to register).
 - Still to do: Introduction/ToDo/KnownProblems/ChangeLog review, screenshots, migration chapter "from ≤ v11" (incl. RealURL and the upgrade wizard of step 16).
+
+### Step 16 – upgrade wizard
+
+- `Updates\PluginCTypeUpdateWizard` (`#[UpgradeWizard('restdocPluginCType')]`, standalone port of the clubase pattern): `tt_content` `list` + `list_type=restdoc_pi1`
+  → CType `restdoc_pi1` (all records, restrictions removed, FlexForm untouched) and `be_groups.explicit_allowdeny` `tt_content:list_type:restdoc_pi1` →
+  `tt_content:CType:restdoc_pi1`. The column `list_type` is no longer in the TYPO3 v14 schema: the wizard does nothing when it does not exist; the
+  functional test adds it on v14. `typo3/cms-install` added to `require`.

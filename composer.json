@@ -27,7 +27,8 @@
     "ext-json": "*",
     "ext-zlib": "*",
     "typo3/cms-core": "^13 || ^14",
-    "typo3/cms-frontend": "^13 || ^14"
+    "typo3/cms-frontend": "^13 || ^14",
+    "typo3/cms-install": "^13 || ^14"
   },
   "autoload": {
     "psr-4": {

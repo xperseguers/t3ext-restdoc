@@ -30,3 +30,7 @@ services:
     public: true
   Causal\Restdoc\Reader\ChapterLister:
     public: true
+
+  # Upgrade wizard (registered through its attribute)
+  Causal\Restdoc\Updates\PluginCTypeUpdateWizard:
+    public: true

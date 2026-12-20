@@ -33,6 +33,12 @@ With Composer: ``composer require causal/restdoc``. The extension supports TYPO3
    and the custom ``RestdocPlugin`` routing enhancer, RealURL and the table ``tx_restdoc_toc`` are
    gone. See :ref:`configuration-routing` and :ref:`development-events`.
 
+   Run the upgrade wizard "[EXT:restdoc] Migrate plugin to dedicated CType" (Admin Tools > Upgrade >
+   Upgrade Wizard, or ``vendor/bin/typo3 upgrade:run restdocPluginCType``) **before** removing the
+   unused field ``list_type`` from the database: it converts the content elements (also deleted,
+   hidden or versioned ones) and the permissions of the backend groups. The settings stored in the
+   FlexForm are unchanged.
+
 
 .. _admin-manual-install-routing:
 
