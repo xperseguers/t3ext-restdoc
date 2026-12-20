@@ -27,6 +27,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 class Pi1Test extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = ['install'];
+
     protected array $testExtensionsToLoad = ['causal/restdoc'];
 
     protected array $pathsToProvideInTestInstance = [

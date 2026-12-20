@@ -28,7 +28,7 @@ class RestdocXmlSitemapDataProviderTest extends FunctionalTestCase
 {
     protected array $testExtensionsToLoad = ['causal/restdoc'];
 
-    protected array $coreExtensionsToLoad = ['seo'];
+    protected array $coreExtensionsToLoad = ['install', 'seo'];
 
     // The sitemap is requested with a plain query string (the XML sitemap routing of EXT:seo is not part of the test site)
     protected array $configurationToUseInTestInstance = [

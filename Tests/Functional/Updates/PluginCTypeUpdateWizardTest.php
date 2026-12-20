@@ -25,6 +25,8 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 class PluginCTypeUpdateWizardTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = ['install'];
+
     protected array $testExtensionsToLoad = ['causal/restdoc'];
 
     private PluginCTypeUpdateWizard $subject;
