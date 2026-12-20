@@ -1,5 +1,6 @@
 # EXT:restdoc — AI working document
 
+> Target release: **3.0.0** (nearly complete rewrite; branch alias `dev-feature/TYPO3v13` = `3.0.x-dev`).
 > Audience: AI agents and developers working on the TYPO3 v13+ rewrite of `causal/restdoc`.
 > Status: **analysis + plan, no extension code changed yet** (written 2026-12-20, branch `feature/TYPO3v13`;
 > revised the same day after inspecting the production TYPO3 6.2 site and its DB dump, see §1.3 and §10).
@@ -130,7 +131,7 @@ The plugin is **used from TypoScript as a cObject, not only as content elements*
 
 Repo: `vendor/causal/restdoc`, branch `feature/TYPO3v13` (368 commits; last: "Raise dependencies",
 "Kickstart migration of the plugin to Extbase", "Migrate registration of icons", "Drop support for TYPO3 v9").
-Declared: `typo3/cms-core ^13 || ^14`, PHP `>=8.2 <=8.6`, version `2.2.0 (-dev)`. Last published release: TYPO3 ≤ v11.
+Declared: `typo3/cms-core ^13 || ^14`, PHP `>=8.2 <=8.6`, version `3.0.0-dev`. Last published release: TYPO3 ≤ v11.
 
 **The extension currently does not work at all on v13.** It is a half-finished port from a `pibase`
 (`AbstractPlugin`, TS `userFunc`) plugin to Extbase. Findings **[verified]**:
@@ -545,8 +546,8 @@ Done:
   moved to `Tests/Unit/Reader` (it never needed a TYPO3 instance); fixtures moved to `Tests/Fixtures`; new
   `LionsBaseDocumentationTest` + a 140 KB subset of the real lionsbase JSON (`Tests/Fixtures/lionsbase/{en,fr}`).
 * Mechanical fixes found by running the tests: removed `GeneralUtility::isFirstPartOfStr` → `str_starts_with`; `LF`
-  constant (not defined in unit tests) → `"\n"` in the reader/helper; invalid `ext_emconf.php` version `2.2.0 (-dev)` →
-  `2.2.0-dev` (made every functional bootstrap fail); `addPageTSConfig()` call removed (gone in v14) and the wizard TSconfig
+  constant (not defined in unit tests) → `"\n"` in the reader/helper; invalid `ext_emconf.php` version `3.0.0-dev` →
+  `3.0.0-dev` (made every functional bootstrap fail); `addPageTSConfig()` call removed (gone in v14) and the wizard TSconfig
   moved to the auto-loaded `Configuration/page.tsconfig` (temporary, step 6 deletes it).
 * PHPStan baseline: **74 known errors** (was 83 before the mechanical fixes), nearly all in `Pi1Controller`/`TableOfContents`/
   `RestdocPluginEnhancer` — i.e. exactly the code scheduled for rewrite. New code must be clean.

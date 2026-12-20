@@ -19,6 +19,7 @@ For more details,
 =======  ======================================================
 Version  Changes
 =======  ======================================================
+3.0.0    Nearly complete rewrite, compatibility with TYPO3 v13 and v14
 2.1.0    Compatibility with TYPO3 v9 to v11
 2.0.0    Compatibility with TYPO3 v8 to v11
 1.7.x    Post-processing of content with `SphinxJson`
