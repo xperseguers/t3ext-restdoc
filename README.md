@@ -20,3 +20,8 @@ The chapters of the documentation do not exist as TYPO3 pages, yet their URLs lo
 
 - Documentation: https://docs.typo3.org/p/causal/restdoc/main/en-us/
 - Issues: https://github.com/xperseguers/t3ext-restdoc/issues
+
+
+## Contribution
+
+Please refer to https://docs.typo3.org/p/causal/restdoc/main/en-us/Links.html for instructions.
