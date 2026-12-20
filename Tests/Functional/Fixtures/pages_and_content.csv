@@ -3,7 +3,9 @@
 ,1,0,"Home",1,"/"
 ,2,1,"English",0,"/resources/documentation/english"
 ,3,2,"Search",0,"/resources/documentation/english/search"
+,4,2,"References",0,"/resources/documentation/english/references"
 "tt_content",,,,,,
 ,"uid","pid","CType","header","pi_flexform",
 ,1,2,"restdoc_pi1","Doc","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""path""><value index=""vDEF"">fileadmin/_rest/lionsbase/en/</value></field><field index=""mode""><value index=""vDEF"">BODY</value></field></language></sheet></data></T3FlexForms>"
 ,2,3,"restdoc_pi1","Search","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""path""><value index=""vDEF"">fileadmin/_rest/lionsbase/en/</value></field><field index=""mode""><value index=""vDEF"">SEARCH</value></field><field index=""rootPage""><value index=""vDEF"">2</value></field></language></sheet></data></T3FlexForms>"
+,3,4,"restdoc_pi1","References","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""path""><value index=""vDEF"">fileadmin/_rest/lionsbase/en/</value></field><field index=""mode""><value index=""vDEF"">REFERENCES</value></field><field index=""rootPage""><value index=""vDEF"">2</value></field></language></sheet></data></T3FlexForms>"

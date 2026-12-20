@@ -678,3 +678,12 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
   documentation, e.g. `Developer|Api`), 3 genindex → 200. Mapping removed chapters is a content decision (none done).
 - `SphinxJson` made tolerant to JSON files without `title`/`body`/`toc`/`parents` (genindex gave a 500); genindex rendering itself is step 14.
 - Trailing-slash URLs (`…/Architecture/`) are not routed by the `PageType` suffix decorator; not handled (never produced by RealURL).
+
+### Step 14 – genindex, REFERENCES, TITLE/FILENAME
+
+- `Rendering\GenindexRenderer`: BODY of `genindex` (Sphinx ≥ 1.x entry format `[term, [links, subentries, key]]`, which the legacy
+  `RestHelper::getIndexDefinitionList()` never matched – removed). Jump box uses plain `#anchors`. TITLE of the index is the localized "Index";
+  other modes (TOC, quick navigation, ...) on the index page use the root document, like before.
+- `Rendering\ReferencesRenderer` (mode REFERENCES, links target `rootPage`). `SphinxJson::getReferences()` rewritten for the `objects.inv` v2 format:
+  only `std:label`, `$` and `-` shorthands, `.html` locations, no more PHP warnings; root-document labels are keyed by the empty chapter.
+- Tested with the real production inventories (295 chapters) and genindex (240 entries) of en/fr on the demo site.

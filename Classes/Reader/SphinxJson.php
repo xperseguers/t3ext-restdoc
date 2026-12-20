@@ -589,23 +589,30 @@ class SphinxJson
             $content = gzuncompress($content);
         }
 
-        $lines = explode("\n", $content);
+        if ($content === false) {
+            return [];
+        }
 
+        // Format of the inventory (version 2): <name> <domain:role> <priority> <location> <display name>,
+        // "$" in the location stands for the name, "-" as display name as well
         $references = [];
-        foreach ($lines as $line) {
+        foreach (explode("\n", $content) as $line) {
             $data = explode(' ', $line, 5);
-            if (!count($data) === 5) {
-                // Should not happen but something went wrong!
+            if (count($data) !== 5 || $data[1] !== 'std:label') {
                 continue;
             }
 
-            $chapter = substr($data[3], 0, strpos($data[3], '#') - 1);
-            $references[$chapter][$data[0]] = [
-                'name' => $data[0],
-                'type' => $data[1],
-                'index' => $data[2],
-                'link' => $data[3],
-                'title' => $data[4],
+            [$name, $type, $priority, $location, $title] = $data;
+            if (str_ends_with($location, '$')) {
+                $location = substr($location, 0, -1) . $name;
+            }
+            $chapter = preg_replace('#\.html$#', '', rtrim(explode('#', $location, 2)[0], '/')) ?? '';
+            $references[$chapter][$name] = [
+                'name' => $name,
+                'type' => $type,
+                'index' => $priority,
+                'link' => $location,
+                'title' => $title === '-' ? $name : $title,
             ];
         }
 

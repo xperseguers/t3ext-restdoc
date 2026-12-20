@@ -24,6 +24,8 @@ use Causal\Restdoc\Menu\CurrentDocument;
 use Causal\Restdoc\Menu\MenuBuilder;
 use Causal\Restdoc\Reader\SphinxJson;
 use Causal\Restdoc\Rendering\BodyRenderer;
+use Causal\Restdoc\Rendering\GenindexRenderer;
+use Causal\Restdoc\Rendering\ReferencesRenderer;
 use Causal\Restdoc\Resource\DocumentRoot;
 use Causal\Restdoc\Resource\DocumentRootResolver;
 use Causal\Restdoc\Resource\InvalidDocumentRootException;
@@ -75,6 +77,8 @@ class Pi1
         private readonly PageRenderer $pageRenderer,
         private readonly LanguageServiceFactory $languageServiceFactory,
         private readonly SearchFormRenderer $searchFormRenderer,
+        private readonly GenindexRenderer $genindexRenderer,
+        private readonly ReferencesRenderer $referencesRenderer,
         private readonly SourceResponseFactory $sourceResponseFactory,
         private readonly AssetCollector $assetCollector,
     ) {}
@@ -102,6 +106,10 @@ class Pi1
         }
 
         $reader = $this->createReader($request, $settings, $documentRoot);
+        if ($reader->getIndexEntries() !== null && !in_array($settings->mode, ['BODY', 'TITLE', 'FILENAME'], true)) {
+            // The general index is shown, the menus, ... are the ones of the root document
+            $reader = $this->loadReader($request, $settings, $documentRoot, '');
+        }
         $linkBuilder = $this->urlBuilder->createLinkBuilder($request, $documentRoot, $settings->defaultFile);
         $this->currentDocument->set($reader, $documentRoot, $settings, $request, $linkBuilder);
         $output = $this->render($settings, $reader, $request, $documentRoot, $linkBuilder);
@@ -123,13 +131,15 @@ class Pi1
     private function render(PluginSettings $settings, SphinxJson $reader, ServerRequestInterface $request, DocumentRoot $documentRoot, callable $linkBuilder): string
     {
         return match ($settings->mode) {
-            'BODY' => $this->renderBody($settings, $reader, $request, $linkBuilder),
+            'BODY' => $reader->getIndexEntries() !== null
+                ? $this->genindexRenderer->render($reader, $documentRoot, $this->getLabel($request, 'index_title', 'Index'), $linkBuilder)
+                : $this->renderBody($settings, $reader, $request, $linkBuilder),
             'SEARCH' => $this->searchFormRenderer->render($settings, $documentRoot, $request),
             'TOC', 'MASTER_TOC', 'BREADCRUMB', 'RECENT' => $this->renderTypoScript($settings, $settings->mode),
             'QUICK_NAVIGATION' => $this->renderQuickNavigation($settings, $reader, $documentRoot, $request),
-            'TITLE' => $reader->getTitle(),
+            'REFERENCES' => $this->referencesRenderer->render($reader, $linkBuilder, $settings),
+            'TITLE' => $reader->getIndexEntries() !== null ? $this->getLabel($request, 'index_title', 'Index') : $reader->getTitle(),
             'FILENAME' => $reader->getJsonFilename(),
-            // TODO (AI.md step 14): REFERENCES
             default => '',
         };
     }
@@ -159,10 +169,11 @@ class Pi1
 
     private function renderQuickNavigation(PluginSettings $settings, SphinxJson $reader, DocumentRoot $documentRoot, ServerRequestInterface $request): string
     {
-        $languageService = $this->languageServiceFactory->createFromSiteLanguage($request->getAttribute('language'));
-        $label = static fn(string $key, string $default): string => $languageService->sL('LLL:EXT:restdoc/Resources/Private/Language/locallang.xlf:' . $key) ?: $default;
-
-        $data = $this->menuBuilder->quickNavigation($this->currentDocument, $label('home_title', 'Home'), $label('index_title', 'Index'));
+        $data = $this->menuBuilder->quickNavigation(
+            $this->currentDocument,
+            $this->getLabel($request, 'home_title', 'Home'),
+            $this->getLabel($request, 'index_title', 'Index')
+        );
         $event = $this->eventDispatcher->dispatch(new ModifyQuickNavigationEvent($documentRoot->absolutePath, $reader->getDocument(), $data));
         $data = $event->getData();
 
@@ -207,22 +218,36 @@ class Pi1
             throw new PropagateResponseException($response, 1766241101);
         }
 
+        $reader = $this->loadReader($request, $settings, $documentRoot, $chapter->chapter);
+
+        if (!$chapter->isCanonical) {
+            // Legacy URL (separators "|" or "\", explicit root document, ".html", trailing slash, ...)
+            $this->redirectToCanonicalUrl($request, $settings, $chapter->chapter);
+        }
+
+        return $reader;
+    }
+
+    private function getLabel(ServerRequestInterface $request, string $key, string $default): string
+    {
+        $languageService = $this->languageServiceFactory->createFromSiteLanguage($request->getAttribute('language'));
+
+        return $languageService->sL('LLL:EXT:restdoc/Resources/Private/Language/locallang.xlf:' . $key) ?: $default;
+    }
+
+    private function loadReader(ServerRequestInterface $request, PluginSettings $settings, DocumentRoot $documentRoot, string $chapter): SphinxJson
+    {
         $reader = GeneralUtility::makeInstance(SphinxJson::class)
             ->setPath($documentRoot->absolutePath)
             ->setPublicPath($documentRoot->publicPath)
             ->setDefaultFile($settings->defaultFile)
             ->setKeepPermanentLinks($settings->showPermanentLink)
-            ->setDocument($chapter->chapter === '' ? $settings->defaultFile . '/' : $chapter->chapter . '/');
+            ->setDocument($chapter === '' ? $settings->defaultFile . '/' : $chapter . '/');
 
         try {
             $reader->load();
         } catch (\RuntimeException $e) {
             $this->throwNotFound($request, 'The requested documentation chapter does not exist.');
-        }
-
-        if (!$chapter->isCanonical) {
-            // Legacy URL (separators "|" or "\", explicit root document, ".html", trailing slash, ...)
-            $this->redirectToCanonicalUrl($request, $settings, $chapter->chapter);
         }
 
         return $reader;

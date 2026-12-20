@@ -101,9 +101,11 @@ class SphinxJsonTest extends UnitTestCase
         $this->initializeReader('index/');
         $references = $this->sphinxReader->getReferences();
 
-        self::assertEquals('Welcome to Test Project\'s documentation!', $references['#']['start']['title']);
+        self::assertEquals('Welcome to Test Project\'s documentation!', $references['']['start']['title']);
         self::assertEquals('Introduction', $references['intro']['introduction']['title']);
         self::assertEquals('Some Other Chapter', $references['subdirectory']['some_other_chapter']['title']);
+        self::assertSame('subdirectory/#some-other-chapter', $references['subdirectory']['some_other_chapter']['link']);
+        self::assertSame('#start', $references['']['start']['link']);
     }
 
     #[Test]
