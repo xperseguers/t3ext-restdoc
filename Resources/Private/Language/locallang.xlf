@@ -48,6 +48,21 @@
 			<trans-unit id="index_title">
 				<source>Index</source>
 			</trans-unit>
+			<trans-unit id="search_searching">
+				<source>Searching…</source>
+			</trans-unit>
+			<trans-unit id="search_results">
+				<source>Found %d page(s) matching the search query.</source>
+			</trans-unit>
+			<trans-unit id="search_no_results">
+				<source>Your search did not match any documents. Please make sure that all words are spelled correctly.</source>
+			</trans-unit>
+			<trans-unit id="search_error">
+				<source>The search index could not be loaded.</source>
+			</trans-unit>
+			<trans-unit id="source_title">
+				<source>Show source</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

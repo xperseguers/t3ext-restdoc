@@ -654,3 +654,17 @@ elements (BODY/SEARCH, EN+FR), TypoScript ported from production templates and a
 - Bug found on the way: `<INCLUDE_TYPOSCRIPT: DIR>` silently loaded nothing when setup is imported from a site set or test setup,
   so the `modes/*.typoscript` (incl. BODY image rendering) were never active; replaced by `@import`.
 - Demo: sidebar TOC + recent, breadcrumb (with rootline), quick navigation and EN/FR language switcher keeping the chapter.
+
+### Step 13 – search and sources
+
+- `SEARCH` is rendered by `Search\SearchFormRenderer`; the search itself runs in the browser (`Resources/Public/JavaScript/restdoc.js`, no
+  dependency) on the `searchindex.json` produced by Sphinx. The jQuery-based `doctools.js`/`searchtools.js`/`underscore.js` are gone, as is the
+  multi-hundred-KB inline index. The form only carries `data-restdoc-*` attributes; chapter URLs come from the router (placeholder
+  `RESTDOCCHAPTER`, replaced in the browser) and target the page given by `rootPage`.
+- Index terms are stemmed by Sphinx in a language-dependent way; the script matches query words against the stems by prefix (both directions), all words
+  must match, title terms weigh 5x. Verified on the production indexes (en, fr).
+- No `cHash` anywhere: the query is kept in the fragment of the search page (`#q=`; `?q=` returned 404 "cHash empty" on v13/14) and results link to
+  `<chapter>#restdoc-highlight=<terms>`, highlighted by the same script (constant `plugin.tx_restdoc.highlightSearchTerms`).
+- `_sources/<name>.rst.txt` is served as `text/plain` (with `Last-Modified`/304) when `publishSources` is on, jailed to `_sources/*.txt`; quick navigation
+  gets `source_uri`/`has_source`. Event `ModifySearchFormEvent` replaces `searchFormHook`.
+- Not done: result excerpts (Sphinx fetches the source for them) and the no-JS fallback.

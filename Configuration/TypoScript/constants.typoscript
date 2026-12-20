@@ -25,4 +25,7 @@ plugin.tx_restdoc {
 
 	# whether sources should be accessible
 	publishSources = 1
+
+	# whether the terms searched for are highlighted in the chapters (loads a small deferred script)
+	highlightSearchTerms = 1
 }

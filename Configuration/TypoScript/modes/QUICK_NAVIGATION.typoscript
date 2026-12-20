@@ -42,5 +42,14 @@ plugin.tx_restdoc_pi1.setup.QUICK_NAVIGATION {
             if.isTrue.field = has_index
         }
 
+        49 < .11
+        49.if.isTrue.field = has_source
+
+        50 = TEXT
+        50 {
+            data = LLL:EXT:restdoc/Resources/Private/Language/locallang.xlf:source_title
+            typolink.parameter.field = source_uri_absolute
+            if.isTrue.field = has_source
+        }
     }
 }

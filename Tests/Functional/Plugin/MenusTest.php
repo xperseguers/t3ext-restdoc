@@ -122,6 +122,7 @@ class MenusTest extends FunctionalTestCase
 
         self::assertStringContainsString('http://localhost/resources/documentation/english/General/Introduction/Overview.html', $quick);
         self::assertStringContainsString('http://localhost/resources/documentation/english/General/GettingStarted/Index.html', $quick);
+        self::assertStringContainsString('/resources/documentation/english/_sources/General/Introduction/Architecture.rst.txt.html', $quick);
         self::assertStringContainsString('<link rel="prev"', $body);
         self::assertStringContainsString('<link rel="next"', $body);
         self::assertStringContainsString('<link rel="top"', $body);

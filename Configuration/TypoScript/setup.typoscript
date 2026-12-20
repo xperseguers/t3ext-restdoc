@@ -17,6 +17,7 @@ plugin.tx_restdoc_pi1 {
 	advertiseSphinx = {$plugin.tx_restdoc.advertiseSphinx}
 	addHeadPagination = {$plugin.tx_restdoc.addHeadPagination}
 	publishSources = {$plugin.tx_restdoc.publishSources}
+	highlightSearchTerms = {$plugin.tx_restdoc.highlightSearchTerms}
 }
 
 @import 'EXT:restdoc/Configuration/TypoScript/modes/*.typoscript'

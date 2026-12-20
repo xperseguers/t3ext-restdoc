@@ -238,6 +238,13 @@ class MenuBuilder
             $data['index_uri_absolute'] = $current->link('genindex/', true);
         }
 
+        $sourceName = $reader->getSourceName();
+        if ($current->settings?->publishSources && $sourceName !== '' && is_file($current->documentRoot->absolutePath . '_sources/' . $sourceName)) {
+            $data['source_uri'] = $current->link('_sources/' . $sourceName);
+            $data['source_uri_absolute'] = $current->link('_sources/' . $sourceName, true);
+        }
+
+        $data['has_source'] = (int)!empty($data['source_uri']);
         $data['has_previous'] = (int)!empty($data['previous_uri']);
         $data['has_next'] = (int)!empty($data['next_uri']);
         $data['has_parent'] = (int)!empty($data['parent_uri']);

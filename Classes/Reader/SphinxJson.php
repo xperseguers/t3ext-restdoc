@@ -331,7 +331,7 @@ class SphinxJson
     {
         $this->enforceIsLoaded();
 
-        return $this->data['sourcename'];
+        return (string)($this->data['sourcename'] ?? '');
     }
 
     /**

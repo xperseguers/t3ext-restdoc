@@ -29,11 +29,14 @@ use Causal\Restdoc\Resource\DocumentRootResolver;
 use Causal\Restdoc\Resource\InvalidDocumentRootException;
 use Causal\Restdoc\Routing\ChapterNormalizer;
 use Causal\Restdoc\Routing\DocumentUrlBuilder;
+use Causal\Restdoc\Search\SearchFormRenderer;
+use Causal\Restdoc\Source\SourceResponseFactory;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
+use TYPO3\CMS\Core\Page\AssetCollector;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Service\FlexFormService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -67,6 +70,9 @@ class Pi1
         private readonly EventDispatcherInterface $eventDispatcher,
         private readonly PageRenderer $pageRenderer,
         private readonly LanguageServiceFactory $languageServiceFactory,
+        private readonly SearchFormRenderer $searchFormRenderer,
+        private readonly SourceResponseFactory $sourceResponseFactory,
+        private readonly AssetCollector $assetCollector,
     ) {}
 
     public function setContentObjectRenderer(ContentObjectRenderer $cObj): void
@@ -113,19 +119,25 @@ class Pi1
     private function render(PluginSettings $settings, SphinxJson $reader, ServerRequestInterface $request, DocumentRoot $documentRoot, callable $linkBuilder): string
     {
         return match ($settings->mode) {
-            'BODY' => $this->bodyRenderer->render(
-                $reader,
-                $settings,
-                $request,
-                $linkBuilder
-            ),
+            'BODY' => $this->renderBody($settings, $reader, $request, $linkBuilder),
+            'SEARCH' => $this->searchFormRenderer->render($settings, $documentRoot, $request),
             'TOC', 'MASTER_TOC', 'BREADCRUMB', 'RECENT' => $this->renderTypoScript($settings, $settings->mode),
             'QUICK_NAVIGATION' => $this->renderQuickNavigation($settings, $reader, $documentRoot, $request),
             'TITLE' => $reader->getTitle(),
             'FILENAME' => $reader->getJsonFilename(),
-            // TODO (AI.md steps 13-14): REFERENCES, SEARCH
+            // TODO (AI.md step 14): REFERENCES
             default => '',
         };
+    }
+
+    private function renderBody(PluginSettings $settings, SphinxJson $reader, ServerRequestInterface $request, callable $linkBuilder): string
+    {
+        if ((bool)(int)($settings->configuration['highlightSearchTerms'] ?? 1)) {
+            // Highlights the terms searched for (see mode SEARCH), the script is deferred and tiny
+            $this->assetCollector->addJavaScript('restdoc_' . md5(SearchFormRenderer::SCRIPT), SearchFormRenderer::SCRIPT, ['defer' => 'defer']);
+        }
+
+        return $this->bodyRenderer->render($reader, $settings, $request, $linkBuilder);
     }
 
     /**
@@ -181,6 +193,14 @@ class Pi1
         $chapter = $this->chapterNormalizer->normalize($requested, $settings->defaultFile);
         if ($chapter === null) {
             $this->throwNotFound($request, 'Invalid document.');
+        }
+
+        if (str_starts_with($chapter->chapter, '_sources/')) {
+            $response = $settings->publishSources ? $this->sourceResponseFactory->create($request, $documentRoot, $chapter->chapter) : null;
+            if ($response === null) {
+                $this->throwNotFound($request, 'The requested source does not exist.');
+            }
+            throw new PropagateResponseException($response, 1766241101);
         }
 
         $reader = GeneralUtility::makeInstance(SphinxJson::class)
