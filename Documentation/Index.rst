@@ -36,7 +36,7 @@ Sphinx Documentation Viewer Plugin
       reStructuredText, sphinx-doc, documentation
 
    :Copyright:
-      2012-2026
+      2012-2027
 
    :Author:
       Xavier Perseguers
